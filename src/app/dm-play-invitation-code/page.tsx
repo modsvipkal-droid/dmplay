@@ -64,8 +64,8 @@ const faqs = [
     a: "Invitation code (97569840601) sirf naya account banate waqt lagta hai, jabki DM Play gift code today active members ke liye daily Telegram drops hote hain jinhein Activity Center > Gift Code me redeem kiya jaata hai.",
   },
   {
-    q: "Invitation code 97569840601 se kitna referral commission milta hai?",
-    a: "Account banne ke baad aap apna khud ka referral link share karke Tier-1 par 0.6%–0.8% daily turnover rebate aur ₹2,000,000 tak ke cumulative milestone rewards earn kar sakte hain.",
+    q: "Invitation code 97569840601 se referral aur bonus rewards kahan milte hain?",
+    a: "Login karne ke baad bottom menu me 3 tabs check karein: 'Activity' (first deposit bonus & gift code redeem), 'Get ₹500' (spin wheel milestones), aur 'Promotion' (jahan up to ₹2,000,000 tak ke team invite milestones aur live rebate rates dikhte hain).",
   },
   {
     q: "Agar signup ke waqt code nahi daala toh baad me add ho sakta hai kya?",
@@ -76,8 +76,8 @@ const faqs = [
     a: "Confirm karein ki code 97569840601 ke aage ya peeche koi blank space na ho, ya seedha hamare Apply Code & Register button par click karein.",
   },
   {
-    q: "Daily referral commission wallet me kab credit hoti hai?",
-    a: "Subordinate team turnover ki commission har roz raat 01:00 AM IST par automatically aapke promotion wallet me credit ho jaati hai.",
+    q: "Subordinate team referral rebate kahan track karein?",
+    a: "Lobby ke bottom navigation bar me 'Promotion' tab kholein. Wahan aapko direct aur team subordinates ka daily turnover aur exact commission record live dikhta hai.",
   },
   {
     q: "Bonus balance ko bank ya UPI me withdraw kaise karein?",
@@ -249,13 +249,13 @@ export default function DmPlayInvitationCodePage() {
 
           <div className="mt-8 text-base text-[#5A6578] leading-relaxed">
             <p>
-              Applying a verified <strong className="text-[#1E2637]">dm play invitation code</strong> during{" "}
+              <strong className="font-mono text-[#FF5A3D]">97569840601</strong> is the active <strong className="text-[#1E2637]">DM Play invitation code</strong> pre-filled on the official{" "}
               <Link href="/dm-play-register" className="text-[#FF5A3D] underline font-semibold">
-                DM Play registration
-              </Link>{" "}
-              connects your new player profile to introductory deposit matches, daily <strong className="text-[#1E2637]">dm play gift code</strong> &amp; <strong className="text-[#1E2637]">wingo gift code today</strong> drops, and 3-tier referral rebates. Already registered? Sign in via our{" "}
+                DM Play registration form
+              </Link>
+              . Entering this code links your new account to welcome recharge bonuses in the <strong>Activity</strong> tab, spin rewards in <strong>Get ₹500</strong>, daily <strong className="text-[#1E2637]">DM Play gift code</strong> drops, and the <strong>Promotion</strong> referral dashboard. Already have an account? Sign in on our{" "}
               <Link href="/dm-play-login" className="text-[#FF5A3D] underline font-semibold">
-                DM Play Login portal
+                DM Play Login page
               </Link>
               .
             </p>
@@ -335,45 +335,45 @@ export default function DmPlayInvitationCodePage() {
               </div>
             </section>
 
-            {/* Commission Table */}
+            {/* Reward Tabs & Referral Overview Table */}
             <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
               <h2 className="text-2xl font-bold text-[#1E2637] mb-4">
-                DMPlay referral &amp; commission tier structure
+                Where to claim bonuses &amp; referral rewards inside the lobby
               </h2>
               <div className="overflow-x-auto rounded-2xl border border-[#F0E5E0]">
                 <table className="w-full text-left text-xs sm:text-sm border-collapse">
                   <thead>
                     <tr className="bg-[#FFF4F0] border-b border-[#F0E5E0] font-bold text-[#1E2637]">
-                      <th className="p-3.5">Referral Tier</th>
-                      <th className="p-3.5">Turnover Rebate</th>
-                      <th className="p-3.5">Bonus Type</th>
-                      <th className="p-3.5">Settlement Time</th>
+                      <th className="p-3.5">Lobby Bottom Tab</th>
+                      <th className="p-3.5">What You Can Claim</th>
+                      <th className="p-3.5">Minimum / Cap</th>
+                      <th className="p-3.5">How It Credits</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#F2E8E4] text-[#5A6578]">
                     <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#1E2637]">Tier 1 (Direct)</td>
-                      <td className="p-3.5 text-[#18B660] font-semibold">0.6% – 0.8% Turnover</td>
-                      <td className="p-3.5">Direct Referral Rebate</td>
-                      <td className="p-3.5">Daily 01:00 AM IST</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">Activity Tab</td>
+                      <td className="p-3.5 text-[#18B660] font-semibold">First Deposit Bonus &amp; Gift Code Box</td>
+                      <td className="p-3.5">Deposits from ₹100</td>
+                      <td className="p-3.5">Manual claim / instant code redeem</td>
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#1E2637]">Tier 2 (Subordinate)</td>
-                      <td className="p-3.5 text-[#18B660] font-semibold">0.18% – 0.25% Turnover</td>
-                      <td className="p-3.5">2nd-Level Team Share</td>
-                      <td className="p-3.5">Daily 01:00 AM IST</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">Get ₹500 Tab</td>
+                      <td className="p-3.5 text-[#18B660] font-semibold">Invite Spin Wheel &amp; Task Cash</td>
+                      <td className="p-3.5">₹500 spin target</td>
+                      <td className="p-3.5">Unlocks when spin progress hits 100%</td>
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#1E2637]">Tier 3 (Network)</td>
-                      <td className="p-3.5 text-[#18B660] font-semibold">0.05% – 0.08% Turnover</td>
-                      <td className="p-3.5">Extended Network Share</td>
-                      <td className="p-3.5">Daily 01:00 AM IST</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">Promotion Tab</td>
+                      <td className="p-3.5 text-[#FF5A3D] font-bold">Invite Friends &amp; Team Rebates</td>
+                      <td className="p-3.5">Banner up to ₹2,000,000</td>
+                      <td className="p-3.5">Live tier rates shown inside Promotion</td>
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#1E2637]">Agent Milestones</td>
-                      <td className="p-3.5 text-[#FF5A3D] font-bold">₹500 up to ₹2,000,000</td>
-                      <td className="p-3.5">Active Member Tiers</td>
-                      <td className="p-3.5">Instant Claim</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">Account &gt; VIP</td>
+                      <td className="p-3.5 text-[#54B0FD] font-semibold">Level-Up &amp; Monthly VIP Rewards</td>
+                      <td className="p-3.5">Based on valid game entries</td>
+                      <td className="p-3.5">Claim inside VIP center</td>
                     </tr>
                   </tbody>
                 </table>

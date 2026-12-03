@@ -51,8 +51,8 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
-    q: "DM Play me minimum aur maximum withdrawal limit kitni hai?",
-    a: "DM Play par minimum withdrawal limit ₹110 hai aur standard per-transaction limit ₹20,000 se ₹50,000 tak hoti hai. VIP tier badhne par daily withdrawal frequency aur cap automatically badh jaate hain.",
+    q: "DM Play me minimum withdrawal aur preset amounts kitne hain?",
+    a: "DM Play Withdraw screen par ₹110 minimum hai aur quick preset buttons ₹110, ₹500, ₹1K, ₹2K, ₹3K, ₹5K, ₹10K aur ₹20K diye gaye hain (BANK CARD, UPI, ARPay aur USDT channels ke sath).",
   },
   {
     q: "Withdrawal request submit karne ke baad kitne time me paisa aata hai?",
@@ -252,7 +252,7 @@ export default function DmPlayWithdrawalPage() {
 
           <div className="mt-8 text-base text-[#5A6578] leading-relaxed">
             <p>
-              Payout speed defines platform trust. Players searching for <strong className="text-[#1E2637]">dm play withdrawal</strong>, <strong className="text-[#1E2637]">dm play withdrawal proof</strong>, or how to fix a <strong className="text-[#1E2637]">dm play withdrawal problem</strong> will find the exact 3-step bank/UPI cashout process, verified ₹5,000 order settlement proof, and instant troubleshooting below. New users can sign up first on our{" "}
+              On <strong className="text-[#1E2637]">DMPlay</strong>, you can withdraw from <strong>₹110</strong> directly to your Indian <strong>Bank Card</strong>, <strong>UPI ID</strong>, <strong>ARPay</strong>, or <strong>USDT</strong> wallet with ₹0 platform fee. Most IMPS and UPI payouts arrive in 3 to 5 minutes once your 1x deposit turnover is complete. Below is a real ₹5,000 completed bank card order and fixes for every common <strong className="text-[#1E2637]">DM Play withdrawal problem</strong>. New here? Create your profile on our{" "}
               <Link href="/dm-play-register" className="text-[#FF5A3D] underline font-semibold">
                 DM Play Registration page
               </Link>
@@ -268,11 +268,11 @@ export default function DmPlayWithdrawalPage() {
               <div className="space-y-4 text-sm sm:text-base text-[#4A5568]">
                 <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FFF9F7] border border-[#F2E8E4]">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#18B660] text-xs font-bold text-white">1</span>
-                  <p><strong className="text-[#1E2637]">Bind Bank Account or UPI:</strong> Add your Indian Bank Account Number + 11-character IFSC code or personal UPI ID (PhonePe, Google Pay, Paytm) matching your real name.</p>
+                  <p><strong className="text-[#1E2637]">Pick Payout Channel:</strong> On <code className="font-mono text-xs">dmplay20.com/#/wallet</code>, choose <strong>BANK CARD</strong>, <strong>UPI</strong>, <strong>ARPay</strong>, or <strong>USDT</strong> and link your exact passbook name + 11-character IFSC.</p>
                 </div>
                 <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FFF9F7] border border-[#F2E8E4]">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#18B660] text-xs font-bold text-white">2</span>
-                  <p><strong className="text-[#1E2637]">Enter Payout Sum:</strong> Pick ₹110, ₹500, ₹1,000, ₹5,000, or up to ₹50,000 and ensure standard 1x turnover is complete.</p>
+                  <p><strong className="text-[#1E2637]">Select Amount &amp; Check 1x Turnover:</strong> Tap a preset (<strong>110, 500, 1K, 2K, 3K, 5K, 10K, 20K</strong>) or enter a custom amount. Make sure 1x turnover is done — <em>example: if you deposited ₹200, place ₹200 in total game entries before withdrawing</em>.</p>
                 </div>
                 <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FFF9F7] border border-[#F2E8E4]">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#18B660] text-xs font-bold text-white">3</span>
@@ -303,10 +303,10 @@ export default function DmPlayWithdrawalPage() {
                     Completed Payout Settlement
                   </div>
                   <p><strong className="text-[#1E2637]">Unique Order ID:</strong> <code className="font-mono text-xs bg-white px-2 py-1 rounded border border-[#F0E5E0]">WD20261113121622981104934c</code></p>
-                  <p><strong className="text-[#1E2637]">Settled Amount:</strong> ₹5,000.00 INR</p>
-                  <p><strong className="text-[#1E2637]">Platform Fee:</strong> ₹0.00 (0% deduction)</p>
-                  <p><strong className="text-[#1E2637]">Channel:</strong> Automated Bank Card IMPS</p>
-                  <p><strong className="text-[#1E2637]">Settlement Time:</strong> 3 Minutes 42 Seconds</p>
+                  <p><strong className="text-[#1E2637]">Balance Settled:</strong> ₹5,000.00 INR</p>
+                  <p><strong className="text-[#1E2637]">Payout Type:</strong> BANK CARD (0% platform fee)</p>
+                  <p><strong className="text-[#1E2637]">Completed Timestamp:</strong> 2026-11-13 12:16:22</p>
+                  <p><strong className="text-[#1E2637]">Status Badge:</strong> Completed (Verified in Withdrawal history)</p>
                 </div>
               </div>
             </section>

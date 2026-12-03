@@ -273,7 +273,7 @@ export default function WingoPredictionTrickPage() {
 
           <div className="mt-8 text-base text-[#5A6578] leading-relaxed">
             <p>
-              Whether you are researching <strong className="text-[#1E2637]">wingo 30 sec prediction</strong>, core <strong className="text-[#1E2637]">wingo logic</strong>, how the <strong className="text-[#1E2637]">wingo number panel</strong> maps digits 0–9, or evaluating <strong className="text-[#1E2637]">wingo live signal</strong> groups, mathematical discipline beats blind guessing every single session. Below is the complete breakdown of DMPlay&apos;s live WinGo rooms, chart trend structures, and bankroll protection rules. Need to sign in first? Visit our{" "}
+              In <strong className="text-[#1E2637]">DMPlay WinGo</strong>, every countdown ends with one drawn ball from <strong>0 to 9</strong> on the <strong className="text-[#1E2637]">WinGo number panel</strong>. Good <strong className="text-[#1E2637]">WinGo logic</strong> does not guess random single digits — it tracks the last 20 draws on the built-in <strong>Chart</strong> tab across <strong>WinGo 30sec</strong> and <strong>WinGo 1Min</strong> rooms while keeping bet sizes small. Need to sign in first? Open our{" "}
               <Link href="/dm-play-login" className="text-[#FF5A3D] underline font-semibold">
                 DM Play Login &amp; App Guide
               </Link>
@@ -307,10 +307,10 @@ export default function WingoPredictionTrickPage() {
                     <Zap className="h-4 w-4" />
                     Live WinGo Room Controls
                   </div>
-                  <p><strong className="text-[#1E2637]">WinGo 30 Sec Mode:</strong> 25-second entry window + final 5-second lock buffer; 120 draws per hour for rapid streak tracking.</p>
-                  <p><strong className="text-[#1E2637]">WinGo 1 Minute Mode:</strong> 55-second analytical window + 5-second lock; ideal for reading the 100-period Trend Chart calmly.</p>
-                  <p><strong className="text-[#1E2637]">Colour &amp; Big/Small Bar:</strong> Instant selectors for Green, Violet, Red, Big (5–9), and Small (0–4).</p>
-                  <p><strong className="text-[#1E2637]">WinGo Number Panel (0–9):</strong> Ten colour-coded balls paying 9x on exact single-digit matches.</p>
+                  <p><strong className="text-[#1E2637]">WinGo 30sec &amp; 1Min Rooms:</strong> 30sec locks entries during the last 5 seconds (e.g., <code className="font-mono text-xs">00:05</code>); 1Min gives 55 seconds to inspect the chart calmly.</p>
+                  <p><strong className="text-[#1E2637]">Period ID Format:</strong> Each round has a live ID like <code className="font-mono text-xs">20261116100050582</code> (Date + Room Code + Draw Sequence).</p>
+                  <p><strong className="text-[#1E2637]">Stake Buttons vs Odds:</strong> Green <code className="font-mono text-xs">X1, X5, X10, X20, X50</code> buttons multiply your <em>bet stake</em> (not payout odds).</p>
+                  <p><strong className="text-[#1E2637]">History Tabs &amp; Dragon Icon:</strong> Switch between <strong>Game history</strong>, <strong>Chart</strong>, and <strong>My history</strong> at the bottom, or tap the floating Dragon icon to check active long streaks.</p>
                 </div>
               </div>
             </section>
@@ -453,7 +453,7 @@ export default function WingoPredictionTrickPage() {
                 Disciplined 7-stage bankroll budgeting &amp; profit cashout rule
               </h2>
               <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-4">
-                Statistical variance means losing streaks happen in every RNG game. Keep your base unit tiny so your total balance comfortably covers 7 stages, and withdraw surplus profits promptly via{" "}
+                Losing streaks happen in every random draw game. Keep your starting entry tiny (₹10) so your wallet covers 7 stages without panic, and cash out profits regularly via{" "}
                 <Link href="/dm-play-withdrawal" className="text-[#FF5A3D] font-semibold underline">
                   3-Minute UPI Withdrawal
                 </Link>

@@ -79,14 +79,14 @@ const stepsData = [
     badge: "Official Code: 97569840601",
     icon: UserPlus,
     description:
-      "Complete your DM Play registration in under 60 seconds with your mobile number and pre-applied invitation code " +
+      "Create your DM Play account in under 60 seconds with your 10-digit mobile number and pre-filled invite code " +
       siteConfig.invitationCode +
-      " to unlock welcome deposit perks.",
+      " — no Aadhaar upload or signup OTP needed.",
     guidelines: [
       "Enter your active 10-digit Indian mobile number (+91).",
       "Set a strong DM Play login password (8–16 characters) and confirm it.",
-      "Verify that official Invite Code 97569840601 is pre-filled.",
-      "Accept the Privacy Agreement and tap the 'Register' button.",
+      "Check that official Invite Code 97569840601 is filled in.",
+      "Tick the Privacy Agreement box and tap the orange 'Register' button.",
     ],
     actionText: "Open Registration",
     href: REGISTER_URL,
@@ -105,9 +105,9 @@ const stepsData = [
       "Sign in via the DMPlay website or login app shortcut to browse Lottery, WinGo, Slots, Aviator, and invite friends for up to ₹2,000,000 in milestone rewards.",
     guidelines: [
       "Sign in with your mobile number and DM Play login password.",
-      "Browse top categories: Lottery (WinGo, K3, 5D), Aviator, Slots & Poker.",
-      "Check your live wallet balance and gift code notifications at the top.",
-      "Share your referral link to earn daily commissions up to ₹2,000,000.",
+      "Browse Popular, Lottery (WinGo, K3, 5D), Original (Aviator, Chicken Road 2, Vortex), Slots & Casino.",
+      "Use bottom tabs (Home | Activity | Get ₹500 | Promotion | Account) to claim bonuses.",
+      "Share your invite link in Promotion for team rewards advertised up to ₹2,000,000.",
     ],
     actionText: "Open Login Gateway",
     href: LOGIN_URL,
@@ -123,12 +123,12 @@ const stepsData = [
     badge: "30s, 1M, 3M, 5M Draws",
     icon: Play,
     description:
-      "Apply WinGo logic across 30-second and 1-minute cycles. Choose Green, Violet, Red, Big/Small parity, or exact WinGo number panel digits (0–9) with X1 to X50 stakes.",
+      "Play WinGo 30sec, 1Min, 3Min, or 5Min draws. Pick Green, Violet, Red, Big/Small, or exact WinGo number panel balls (0–9) using X1 to X50 stake buttons.",
     guidelines: [
-      "Select your draw timer: WinGo 30sec, 1Min, 3Min, or 5Min.",
-      "Pick Green, Violet, Red, or Big (5–9) / Small (0–4) on the panel.",
-      "Scale your stake responsibly with presets (X1, X5, X10, X20, X50).",
-      "Read live Game History and chart trend streaks before entering.",
+      "Choose your room timer: WinGo 30sec, 1Min, 3Min, or 5Min.",
+      "Pick Green/Red (2x), Big/Small (2x), Violet (4.5x), or Digit 0–9 (9x).",
+      "Adjust your bet size with stake buttons (X1, X5, X10, X20, X50).",
+      "Check Game history and Chart tabs (plus Dragon helper) before entering.",
     ],
     actionText: "Start Playing WinGo",
     href: LOGIN_URL,
@@ -144,12 +144,12 @@ const stepsData = [
     badge: "Recharge from ₹100",
     icon: Wallet,
     description:
-      "Recharge your DMPlay balance smoothly using automated Indian payment channels: UPI-QR, Paytm, PhonePe, Google Pay, and USDT-TRC20 with zero platform fees.",
+      "Recharge from ₹100 to ₹50,000 via UPI-QR, UPI x QR, Paytm x QR, E-Wallet, ARPay, or USDT-TRC20 with ₹0 deposit fee.",
     guidelines: [
-      "Open 'Deposit' and select your preferred UPI-QR or Paytm channel.",
-      "Pick a preset amount (₹100, ₹500, ₹1K, ₹2K, ₹5K) or custom sum.",
-      "Scan the encrypted dynamic QR code with PhonePe, GPay, or Paytm.",
-      "Balance credits in seconds along with eligible deposit bonus perks.",
+      "Open 'Deposit' and pick UPI-QR (Smart pick), Paytm x QR, ARPay, or USDT.",
+      "Tap a preset (₹100, ₹500, ₹1K, ₹2K, ₹3K) or enter up to ₹50,000.",
+      "Scan the QR code in PhonePe, Google Pay, or Paytm.",
+      "Balance updates in seconds; claim first-deposit perks in the Activity tab.",
     ],
     actionText: "Recharge Wallet",
     href: LOGIN_URL,
@@ -165,12 +165,12 @@ const stepsData = [
     badge: "3–5 Min Direct Payout",
     icon: Clock,
     description:
-      "Withdraw your colour trading balance directly to your Indian Bank Account or UPI ID starting from ₹110. Automated 24/7 IMPS clearing delivers funds in 3 to 5 minutes.",
+      "Cash out winnings via Bank Card, UPI, ARPay, or USDT starting from ₹110. Most IMPS/UPI payouts finish in 3 to 5 minutes with ₹0 platform fee.",
     guidelines: [
-      "Open 'Withdraw' and select your bound Bank Card or UPI ID.",
-      "Verify your receiving account details (IFSC & Account Number).",
-      "Enter withdrawal amount (₹110 up to ₹50,000) and security PIN.",
-      "Tap 'Withdraw' — automated IMPS payout completes in 3–5 minutes.",
+      "Open 'Withdraw' and choose BANK CARD, UPI, ARPay, or USDT.",
+      "Check your saved Indian Bank Account + 11-character IFSC or UPI ID.",
+      "Pick a preset (₹110, ₹500, ₹1K, ₹2K, ₹3K, ₹5K, ₹10K, ₹20K) after 1x turnover.",
+      "Tap 'Withdraw' — typical IMPS/UPI transfers arrive in 3–5 minutes.",
     ],
     actionText: "Request Payout",
     href: LOGIN_URL,
@@ -202,39 +202,39 @@ const stepsData = [
 
 const gamesComparisonData = [
   {
-    title: "WinGo (30s / 1M / 3M / 5M)",
-    category: "Colour, Big/Small & Number Panel",
-    latency: "< 45ms WebSocket sync",
+    title: "WinGo (30sec / 1Min / 3Min / 5Min)",
+    category: "Colour, Big/Small & 0–9 Panel",
+    latency: "Live countdown sync (4G/5G)",
     devices: "Android, iOS, Windows, Mac",
     useCase: "WinGo 30 sec prediction & 1-minute chart logic",
   },
   {
-    title: "Aviator",
-    category: "Live Multiplier Crash Curve",
-    latency: "60 FPS Canvas rendering",
+    title: "Original (Aviator, Chicken Road 2, Vortex)",
+    category: "Multiplier & Crash Games",
+    latency: "Smooth HTML5 browser play",
     devices: "Mobile & Desktop browsers",
-    useCase: "Dual-bet auto cashout & real-time timing",
+    useCase: "Quick cashout timing & small-stake rounds",
   },
   {
     title: "K3 & 5D Lottery",
-    category: "3-Dice Sum & 5-Digit Sequence",
-    latency: "< 50ms server draw sync",
-    devices: "Touch & Desktop Displays",
-    useCase: "Middle-sum probability & parity cycles",
+    category: "3-Dice Sum & 5-Digit Draw",
+    latency: "Live period result feed",
+    devices: "Touch & Desktop screens",
+    useCase: "Middle-sum totals (9–12) & even/odd splits",
   },
   {
-    title: "Poker & Table Games",
-    category: "Multiplayer Card Strategy",
-    latency: "Real-time P2P sync",
+    title: "Casino, PVC & Poker",
+    category: "Live Table & Card Rooms",
+    latency: "Real-time table stream",
     devices: "Smartphones, Tablets & PC",
-    useCase: "Skill-based competitive table play",
+    useCase: "Classic card & table sessions",
   },
   {
-    title: "Slots",
-    category: "Digital Reel Entertainment",
-    latency: "Instant HTML5 asset load",
-    devices: "Universal browser & PWA app",
-    useCase: "Casual sessions with instant spin rounds",
+    title: "Slots & Fishing",
+    category: "Reel & Arcade Rooms",
+    latency: "Fast mobile load",
+    devices: "Browser & Home Screen App",
+    useCase: "Short casual sessions",
   },
 ];
 
@@ -249,9 +249,9 @@ const faqsData = [
   {
     question: "Is there an official DMPlay app download or DM Play login app for Android & iOS?",
     directAnswer:
-      "Direct Answer: Yes — DMPlay uses an instant Progressive Web App (PWA) shortcut instead of risky third-party APK files, giving you a 1-tap DM Play login app icon on Android and iOS with 0 MB storage bloat.",
+      "Direct Answer: You have two safe options — save dmplaylogin5.com to your Android/iPhone Home Screen as a 0 MB Web App, or tap the orange cloud-download icon in the top-right header after logging in on dmplay20.com/#/.",
     detailedAnswer:
-      "To complete your safe dmplay app download, open dmplaylogin5.com in Google Chrome (Android) or Safari (iOS), tap 'Add to Home Screen', and launch the full-screen 60 FPS app directly. Never install unverified 'mod APKs' from unknown Telegram or YouTube links.",
+      "Never install unofficial 'WinGo hack APKs' shared on random YouTube or Telegram channels, as those files can read SMS OTPs. Using Chrome/Safari 'Add to Home Screen' or the official in-lobby download button keeps your phone and wallet safe.",
   },
   {
     question: "How do I complete DM Play registration and DM Play login register in 60 seconds?",
@@ -260,7 +260,7 @@ const faqsData = [
       siteConfig.invitationCode +
       ", and tap Register.",
     detailedAnswer:
-      "Once your dm play registration is submitted, your account activates immediately with zero physical paperwork. Returning members can switch between the dm play login register tabs anytime to sign in with their mobile number and password.",
+      "Your account opens right away with no Aadhaar upload and no signup OTP wait. Returning players can tap 'I have an account Login' right below the Register button on the dm play login register screen.",
   },
   {
     question: "How do I reset a forgotten DM Play login password?",
@@ -805,15 +805,15 @@ export default function Home() {
                   {/* Clean Performance Metrics */}
                   <div className="grid grid-cols-3 gap-2 pt-1 text-center">
                     <div className="rounded-xl border border-[#F2E8E4] bg-[#FFFDFC] p-2">
-                      <span className="block text-xs font-extrabold text-[#18B660]">&lt; 45ms</span>
-                      <span className="text-[10px] text-[#5A6578]">WinGo Sync</span>
+                      <span className="block text-xs font-extrabold text-[#18B660]">30s–5M</span>
+                      <span className="text-[10px] text-[#5A6578]">WinGo Rooms</span>
                     </div>
                     <div className="rounded-xl border border-[#F2E8E4] bg-[#FFFDFC] p-2">
                       <span className="block text-xs font-extrabold text-[#54B0FD]">0 MB</span>
-                      <span className="text-[10px] text-[#5A6578]">Instant App</span>
+                      <span className="text-[10px] text-[#5A6578]">Web App</span>
                     </div>
                     <div className="rounded-xl border border-[#F2E8E4] bg-[#FFFDFC] p-2">
-                      <span className="block text-xs font-extrabold text-[#FF5A3D]">3–5 Min</span>
+                      <span className="block text-xs font-extrabold text-[#FF5A3D]">₹110+</span>
                       <span className="text-[10px] text-[#5A6578]">UPI Payout</span>
                     </div>
                   </div>
@@ -1251,17 +1251,17 @@ export default function Home() {
 
               <div className="mt-8 space-y-8 text-sm sm:text-base leading-relaxed text-[#5A6578] font-normal">
                 <p>
-                  Across India&apos;s real-time browser gaming landscape, <strong className="font-bold text-[#1E2637]">DMPlay</strong> (also searched as <strong className="font-semibold text-[#1E2637]">DM Play</strong> on <strong className="font-mono text-[#FF5A3D]">dmplaylogin5.com</strong>) stands out for low-latency draw synchronization, zero-APK mobile compatibility, transparent referral perks, and 3-to-5 minute UPI bank payouts.
+                  <strong className="font-bold text-[#1E2637]">DMPlay</strong> (<strong className="font-mono text-[#FF5A3D]">dmplaylogin5.com</strong>) connects Indian players directly to the official <strong className="font-semibold text-[#1E2637]">dmplay20.com</strong> portal. You can register with a 10-digit mobile number in under a minute, play WinGo (30sec to 5Min), Aviator, Chicken Road 2, K3, and Slots in your browser, and withdraw from ₹110 via UPI or Bank Card.
                 </p>
 
                 {/* Section 1 */}
                 <div id="guide-login" className="space-y-4 pt-4 border-t border-[#F2E8E4]">
                   <h3 className="text-xl sm:text-2xl font-bold text-[#1E2637] flex items-center gap-2">
                     <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FFF2EE] text-xs font-bold text-[#FF5A3D]">01</span>
-                    DM Play Login, Password Reset &amp; dmplay20.com Gateway Safety
+                    How to Open DM Play Login (dmplay20.com) Safely
                   </h3>
                   <p>
-                    Players looking for <strong className="text-[#1E2637]">dm play login</strong>, <strong className="text-[#1E2637]">dmplaylogin</strong>, <strong className="text-[#1E2637]">dm play login password</strong>, or <code className="font-mono text-xs bg-[#FFF9F7] px-1.5 py-0.5 rounded border border-[#F0E5E0]">https www dmplay20 com /#/ login</code> frequently encounter copycat domains. Follow these three verification habits every session:
+                    Typing <strong className="text-[#1E2637]">dm play login</strong> or <code className="font-mono text-xs bg-[#FFF9F7] px-1.5 py-0.5 rounded border border-[#F0E5E0]">https www dmplay20 com /#/ login</code> into Google often brings up copycat sites or broken links. Follow three quick habits before entering your password:
                   </p>
                   <ul className="list-disc pl-5 space-y-2 text-sm text-[#5A6578]">
                     <li>
@@ -1413,20 +1413,23 @@ export default function Home() {
                       </tbody>
                     </table>
                   </div>
+                  <p className="text-xs text-[#5A6578] bg-[#FFF9F7] p-3.5 rounded-xl border border-[#F0E5E0]">
+                    <strong className="text-[#1E2637]">Beginner Tip:</strong> Do not confuse payout odds (<strong>2x, 4.5x, 9x</strong>) with the green <strong>X1, X5, X10, X20, X50</strong> buttons below the balls — those buttons multiply your <em>bet stake</em> (for example, ₹10 &times; X5 places a ₹50 entry).
+                  </p>
                 </div>
 
                 {/* Section 4 */}
                 <div id="guide-bonus" className="space-y-4 pt-4 border-t border-[#F2E8E4]">
                   <h3 className="text-xl sm:text-2xl font-bold text-[#1E2637] flex items-center gap-2">
                     <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FFF2EE] text-xs font-bold text-[#FF5A3D]">04</span>
-                    DM Play Invitation Code ({siteConfig.invitationCode}) &amp; Daily Gift Codes
+                    Invite Code ({siteConfig.invitationCode}), Activity Tab &amp; Get ₹500 Rewards
                   </h3>
                   <p>
-                    Applying verified invite code <strong className="font-mono text-[#FF5A3D]">{siteConfig.invitationCode}</strong> during{" "}
+                    Registering with code <strong className="font-mono text-[#FF5A3D]">{siteConfig.invitationCode}</strong> during{" "}
                     <Link href="/dm-play-register" className="text-[#FF5A3D] font-semibold underline">
                       DM Play registration
                     </Link>{" "}
-                    activates welcome recharge rebates, daily check-in streaks, and multi-tier subordinate referral commissions. Full tier percentages are detailed on our{" "}
+                    links your account to welcome deposit perks (from ₹100), daily gift code redemptions inside the <strong>Activity</strong> tab, spin milestones in the <strong>Get ₹500</strong> tab, and referral rewards in <strong>Promotion</strong>. Read full steps in our{" "}
                     <Link href="/dm-play-invitation-code" className="text-[#FF5A3D] font-semibold underline">
                       DM Play Invitation Code &amp; Gift Code Guide
                     </Link>
@@ -1438,10 +1441,10 @@ export default function Home() {
                 <div id="guide-withdrawals" className="space-y-4 pt-4 border-t border-[#F2E8E4]">
                   <h3 className="text-xl sm:text-2xl font-bold text-[#1E2637] flex items-center gap-2">
                     <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FFF2EE] text-xs font-bold text-[#FF5A3D]">05</span>
-                    3-to-5 Minute UPI &amp; Bank Account Withdrawals
+                    Typical 3–5 Minute Withdrawals (Bank Card, UPI, ARPay &amp; USDT)
                   </h3>
                   <p>
-                    Bind your Indian bank account (Account Number + IFSC) or personal UPI ID once in your profile, enter any amount from ₹110 upwards, and confirm with your security PIN. View real ₹5,000 order proofs and pending status troubleshooting on our{" "}
+                    Open <strong>Wallet &gt; Withdraw</strong>, bind your Bank Card (Account Number + 11-character IFSC) or UPI ID, and pick an amount from <strong>₹110 to ₹20,000</strong>. Complete 1x deposit turnover first (for example, if you deposit ₹200, place ₹200 in total game entries before withdrawing). Most payouts arrive in 3 to 5 minutes with ₹0 platform fee — see real ₹5,000 order proof in our{" "}
                     <Link href="/dm-play-withdrawal" className="text-[#FF5A3D] font-semibold underline">
                       DM Play 3-Minute Withdrawal Guide
                     </Link>

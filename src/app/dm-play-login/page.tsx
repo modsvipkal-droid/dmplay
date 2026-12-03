@@ -63,7 +63,7 @@ const faqs = [
   },
   {
     q: "Kya DM Play login app download karna safe hai ya browser best hai?",
-    a: "Unknown websites se third-party APK download karne ke bajaye Chrome ya Safari me dmplaylogin5.com khol kar 'Add to Home Screen' tap karein. Isse 0 MB me safe DM Play login app icon aapke phone par install ho jaata hai.",
+    a: "Unknown websites se mod APK kabhi download na karein. Safe app access ke do tarike hain: Chrome/Safari me dmplaylogin5.com ko 'Add to Home Screen' (0 MB Web App) karein, ya dmplay20.com/#/ lobby ke top-right orange cloud-download icon ko use karein.",
   },
   {
     q: "DM Play login register ek hi screen par kaise switch karein?",
@@ -83,7 +83,7 @@ const faqs = [
   },
   {
     q: "DM Play login game dashboard me kaunse games milte hain?",
-    a: "Login karte hi aapko WinGo (30s, 1Min, 3Min, 5Min), K3 Dice, 5D Lottery, Aviator, Poker aur Slots ek hi dashboard me live wallet balance ke sath milte hain.",
+    a: "Login karte hi aapko Popular, Lottery (WinGo 30sec–5Min, K3, 5D), Original (Aviator, Chicken Road 2, Vortex), Slots, Casino, Sports, PVC aur Fishing ek hi dashboard me live wallet balance ke sath milte hain.",
   },
 ];
 
@@ -258,10 +258,10 @@ export default function DmPlayLoginPage() {
             </div>
           </div>
 
-          {/* Introductory Body Text */}
+          {/* Introductory Body Text (Featured Snippet Block) */}
           <div className="mt-8 text-base text-[#5A6578] leading-relaxed">
             <p>
-              Looking for the verified <strong className="text-[#1E2637]">dm play login</strong> screen, <strong className="text-[#1E2637]">dmplaylogin</strong>, or typing <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-[#F0E5E0]">https www dmplay20 com /#/ login</code> in Google? Unofficial mirror links frequently expire or redirect to fake APK pages. This guide provides instant encrypted access to your <strong className="text-[#1E2637]">dm play login game</strong> dashboard, safe <strong className="text-[#1E2637]">dm play login app</strong> setup on Android &amp; iOS, and step-by-step fixes for every <strong className="text-[#1E2637]">dm play login password</strong> or OTP issue.
+              To sign in to <strong className="text-[#1E2637]">DMPlay</strong>, open the official <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-[#F0E5E0]">www.dmplay20.com</code> gateway via the button above, enter your 10-digit Indian mobile number (+91), and type your case-sensitive <strong className="text-[#1E2637]">DM Play login password</strong>. If you typed <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-[#F0E5E0]">https www dmplay20 com /#/ login</code> in Google because an old bookmark stopped working, use the steps below to sign in, install the safe <strong className="text-[#1E2637]">DM Play login app</strong> shortcut, or reset a forgotten password in 60 seconds.
             </p>
           </div>
 
@@ -291,7 +291,7 @@ export default function DmPlayLoginPage() {
                 <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FFF9F7] border border-[#F2E8E4]">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FF5A3D] text-xs font-bold text-white">3</span>
                   <p>
-                    <strong className="text-[#1E2637]">Enter the Game Lobby:</strong> Tap &quot;Log In&quot; (or switch from Register to Login on the <strong className="text-[#1E2637]">dm play login register</strong> screen) to load WinGo, Aviator, K3, and your live wallet instantly.
+                    <strong className="text-[#1E2637]">Enter the Game Lobby:</strong> Tap the orange <strong>Log In</strong> button (or tap <strong>&quot;I have an account Login&quot;</strong> if the registration screen opens first) to load WinGo, Aviator, Chicken Road 2, and your live wallet balance.
                   </p>
                 </div>
               </div>
@@ -300,14 +300,14 @@ export default function DmPlayLoginPage() {
                 <div className="mx-auto flex max-w-sm flex-col items-center justify-center">
                   <Image
                     src="/Dmplay-login-successful.webp"
-                    alt="DM Play login app and verified dmplay20.com portal access screen"
+                    alt="DM Play login app lobby on dmplay20.com showing wallet balance, cloud download icon and game categories"
                     width={320}
                     height={200}
                     style={{ width: "auto", height: "auto" }}
                     className="rounded-xl shadow-sm object-cover max-w-full"
                   />
                   <p className="mt-2.5 text-xs font-medium text-[#5A6578]">
-                    Verified DMPlay 256-bit SSL encrypted login gateway confirmation
+                    Live DMPlay lobby on dmplay20.com/#/ showing Balance, top-right App Download icon, and bottom tabs (Home, Activity, Get ₹500, Promotion, Account)
                   </p>
                 </div>
               </div>
@@ -524,7 +524,7 @@ export default function DmPlayLoginPage() {
                 DM Play login app setup (Safe Android &amp; iOS Bookmark)
               </h2>
               <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-6">
-                Instead of searching for <strong className="text-[#1E2637]">dmplay app download</strong> APKs every week, install the verified web-app shortcut directly on your phone:
+                Skip random third-party <strong className="text-[#1E2637]">dmplay app download</strong> sites. Either save our 0 MB browser shortcut below, or tap the orange cloud-download icon in the top-right header once logged in on <code className="font-mono text-xs">dmplay20.com/#/</code>:
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

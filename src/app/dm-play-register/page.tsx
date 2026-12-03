@@ -17,7 +17,7 @@ import {
 
 const PAGE_TITLE = "DM Play Registration & Sign Up: Code 97569840601 + App";
 const PAGE_DESC =
-  "Complete your DM Play registration in 60 seconds! Official dmplay20.com sign-up link with invite code 97569840601, instant login register & web app access.";
+  "Complete your DM Play registration in 60 seconds! Official dmplay20.com sign-up link with invite code 97569840601 — no Aadhaar or signup OTP wait.";
 
 export const metadata: Metadata = {
   title: {
@@ -69,8 +69,8 @@ const faqs = [
     a: "Signup ke turant baad Chrome ya Safari menu me 'Add to Home Screen' select karein. Isse bina kisi third-party APK ke official DMPlay app icon aapke mobile par add ho jaata hai.",
   },
   {
-    q: "OTP phone par nahi aa raha hai, registration kaise complete karein?",
-    a: "Mobile cellular network bars aur SMS spam folder check karein. 60 seconds baad Flight Mode toggle karke 'Resend OTP' tap karein.",
+    q: "Kya DM Play registration form par SMS OTP daalna padta hai?",
+    a: "Nahi! Official dmplay20.com/#/register screen par sirf 4 boxes hote hain: Phone number (+91), Set password, Confirm password aur Invite code (97569840601). Signup me OTP ka wait nahi karna padta — SMS OTP sirf tab lagta hai jab aap baad me Forgot Password use karein.",
   },
   {
     q: "Kya ek hi mobile number se do account register ho sakte hain?",
@@ -255,11 +255,11 @@ export default function DmPlayRegisterPage() {
 
           <div className="mt-8 text-base text-[#5A6578] leading-relaxed">
             <p>
-              Creating a new profile via <strong className="text-[#1E2637]">dm play registration</strong> (also searched as <strong className="text-[#1E2637]">dm play register</strong> or <strong className="text-[#1E2637]">dm play login register</strong>) takes less than 60 seconds on the verified <strong className="text-[#1E2637]">DMPlay website</strong>. Follow the visual steps below to bind invite code <strong className="font-mono text-[#FF5A3D]">97569840601</strong>, set up your home-screen web app, and avoid sign-up errors. Returning members can head straight to our{" "}
+              <strong className="text-[#1E2637]">DM Play registration</strong> takes under 60 seconds and needs only four fields: your 10-digit Indian mobile number, a password, password confirmation, and invite code <strong className="font-mono text-[#FF5A3D]">97569840601</strong> — <strong>no Aadhaar upload and no signup SMS OTP wait</strong>. If you already created an account earlier, skip this form and open our{" "}
               <Link href="/dm-play-login" className="text-[#FF5A3D] underline font-semibold">
-                DM Play Login &amp; Password Reset portal
-              </Link>
-              .
+                DM Play Login &amp; Password Reset page
+              </Link>{" "}
+              instead.
             </p>
           </div>
 
@@ -321,7 +321,7 @@ export default function DmPlayRegisterPage() {
 
                 <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FFF9F7] border border-[#F2E8E4]">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FF5A3D] text-xs font-bold text-white">6</span>
-                  <p><strong className="text-[#1E2637]">Agree &amp; Register:</strong> Tick the Privacy Agreement checkbox and tap <strong>Register</strong> to enter your live game lobby.</p>
+                  <p><strong className="text-[#1E2637]">Agree &amp; Tap Register:</strong> Tick <code className="font-mono text-xs">I have read and agree 【Privacy Agreement】</code> and tap the orange <strong>Register</strong> button — your lobby opens right away with no OTP delay.</p>
                 </div>
               </div>
             </section>
@@ -385,9 +385,9 @@ export default function DmPlayRegisterPage() {
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
                       <td className="p-3.5 font-bold">2</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;SMS OTP Delayed&quot;</td>
-                      <td className="p-3.5">Carrier DND congestion</td>
-                      <td className="p-3.5">Check spam SMS, toggle Flight Mode, wait 60s, and tap Resend OTP.</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">Register Button stays Grey / Inactive</td>
+                      <td className="p-3.5">Privacy Agreement checkbox left unticked</td>
+                      <td className="p-3.5">Tick the circle next to &quot;I have read and agree 【Privacy Agreement】&quot; above Register.</td>
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
                       <td className="p-3.5 font-bold">3</td>
@@ -443,7 +443,7 @@ export default function DmPlayRegisterPage() {
                     2. Claim Welcome &amp; Gift Perks
                   </h3>
                   <p className="text-xs text-[#5A6578] leading-relaxed">
-                    Open Activity Center to claim first deposit matches and daily Telegram gift codes.
+                    Check the bottom bar tabs (<strong>Activity</strong>, <strong>Get ₹500</strong>, and <strong>Promotion</strong>) to claim first-deposit perks and daily gift codes.
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-[#FFFDFC] border border-[#F0E5E0]">
