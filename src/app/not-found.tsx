@@ -25,11 +25,20 @@ export default function NotFound() {
           <a
             href={LOGIN_URL}
             target="_self"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer nofollow sponsored"
             className="w-full sm:w-auto rounded-lg border border-[#EEE3DF] bg-[#FFF7F4] px-4 py-2 text-sm font-semibold text-[#1E2637] hover:border-[#FF5A3D] hover:text-[#FF5A3D]"
           >
             Platform Login
           </a>
+        </div>
+        <div className="mt-5 pt-4 border-t border-[#F2E8E4] flex flex-wrap justify-center gap-2 text-xs font-semibold text-[#FF5A3D]">
+          <Link href="/dm-play-login" className="hover:underline">DM Play Login</Link>
+          <span>&bull;</span>
+          <Link href="/dm-play-register" className="hover:underline">Registration</Link>
+          <span>&bull;</span>
+          <Link href="/wingo-prediction-trick" className="hover:underline">WinGo 30s Logic</Link>
+          <span>&bull;</span>
+          <Link href="/dm-play-withdrawal" className="hover:underline">Withdrawal</Link>
         </div>
       </div>
     </div>

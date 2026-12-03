@@ -1,36 +1,38 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { siteConfig, LOGIN_URL, REGISTER_URL, TELEGRAM_URL } from "@/config/site";
+import { siteConfig, REGISTER_URL, TELEGRAM_URL } from "@/config/site";
 import Footer from "@/components/Footer";
+import RelatedGuides from "@/components/RelatedGuides";
 import {
   UserPlus,
   ShieldCheck,
-  Smartphone,
   ChevronRight,
   AlertTriangle,
   HelpCircle,
-  ExternalLink,
   Gift,
   CheckCircle2,
-  Lock,
   Sparkles,
 } from "lucide-react";
 
+const PAGE_TITLE = "DM Play Registration & Sign Up: Code 97569840601 + App";
+const PAGE_DESC =
+  "Complete your DM Play registration in 60 seconds! Official dmplay20.com sign-up link with invite code 97569840601, instant login register & web app access.";
+
 export const metadata: Metadata = {
   title: {
-    absolute: "DM Play Register: Online Account Sign Up & Welcome Bonus",
+    absolute: PAGE_TITLE,
   },
-  description:
-    "Direct DM Play register portal. Complete your mobile signup in 6 steps with verified invite code 97569840601, claim welcome bonuses, and fix OTP errors fast",
+  description: PAGE_DESC,
   alternates: {
     canonical: `${siteConfig.url}/dm-play-register`,
   },
   openGraph: {
-    title: "DM Play Register: Online Account Sign Up & Welcome Bonus",
-    description:
-      "Direct DM Play register portal. Complete your mobile signup in 6 steps with verified invite code 97569840601, claim welcome bonuses, and fix OTP errors fast",
+    title: PAGE_TITLE,
+    description: PAGE_DESC,
     url: `${siteConfig.url}/dm-play-register`,
+    siteName: "DMPlay (DM Play)",
+    locale: "en_IN",
     type: "article",
     images: [
       {
@@ -43,45 +45,44 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "DM Play Register: Online Account Sign Up & Welcome Bonus",
-    description:
-      "Direct DM Play register portal. Complete your mobile signup in 6 steps with verified invite code 97569840601, claim welcome bonuses, and fix OTP errors fast",
+    title: PAGE_TITLE,
+    description: PAGE_DESC,
     images: [`${siteConfig.url}/dmplay-most-popular-game-site-india.webp`],
   },
 };
 
 const faqs = [
   {
-    q: "DM Play register karne ke liye kin documents ki zaroorat hoti hai?",
-    a: "DM Play par register karne ke liye kisi physical document ya identity proof ki zaroorat nahi hoti. Aapko sirf ek active 10-digit Indian mobile number aur ek secure password set karna hota hai.",
+    q: "DM Play registration karne ke liye kin documents ki zaroorat hoti hai?",
+    a: "DM Play registration ke liye kisi Aadhaar ya physical document upload ki zaroorat nahi hoti. Aapko sirf ek active 10-digit Indian mobile number aur ek strong 8–16 character DM Play login password set karna hota hai.",
   },
   {
-    q: "Registration form par invitation code daalna zaroori hai kya?",
-    a: "Haan, invitation code 97569840601 verify karna zaroori hai taaki aapka profile introductory welcome bonus, first deposit recharge rebate aur VIP commission rewards ke liye eligible ho sake.",
+    q: "Registration form par invitation code 97569840601 daalna zaroori hai kya?",
+    a: "Haan, verified invitation code 97569840601 enter karne se aapka account welcome recharge bonus, daily check-in streaks aur VIP turnover rebates ke liye automatically activate hota hai.",
+  },
+  {
+    q: "DM Play login register page par existing account kaise kholein?",
+    a: "Agar aapka mobile number pehle se registered hai, toh Register button ke theek neeche 'I have an account Login' tap karein ya hamare dedicated DM Play Login page par jayein.",
+  },
+  {
+    q: "Registration ke baad DMPlay app download kaise karein?",
+    a: "Signup ke turant baad Chrome ya Safari menu me 'Add to Home Screen' select karein. Isse bina kisi third-party APK ke official DMPlay app icon aapke mobile par add ho jaata hai.",
   },
   {
     q: "OTP phone par nahi aa raha hai, registration kaise complete karein?",
-    a: "Pehle mobile cellular network signal check karein aur SMS spam folder verify karein. 60 seconds baad 'Resend OTP' tap karein ya device ko flight mode on-off karke dobara try karein.",
+    a: "Mobile cellular network bars aur SMS spam folder check karein. 60 seconds baad Flight Mode toggle karke 'Resend OTP' tap karein.",
   },
   {
     q: "Kya ek hi mobile number se do account register ho sakte hain?",
-    a: "Nahi, ek mobile number aur ek device IP se sirf ek hi account banaya ja sakta hai. Duplicate accounts banane par system automatically dono profiles ko freeze kar deta hai.",
+    a: "Nahi, ek mobile number aur ek device IP se sirf ek hi account banaya ja sakta hai. Duplicate accounts banane par anti-fraud system profiles ko block kar deta hai.",
   },
   {
     q: "Registration ke baad welcome deposit bonus kaise claim karein?",
-    a: "Signup complete hone ke baad dashboard par 'Activity Center' me jayein. 'Welcome Rewards' tab me jakar apna promotional bonus manually claim karein.",
+    a: "Account login karne ke baad dashboard ke 'Activity Center' me jayein aur 'Welcome / First Deposit Bonus' section se apna reward claim karein.",
   },
   {
-    q: "Kya DM Play registration ke liye koi fee lagti hai?",
-    a: "Nahi, DM Play registration 100% free hai. Isme account create karne ke liye koi registration fee ya charge nahi lagta hai.",
-  },
-  {
-    q: "Registration ke turant baad withdrawal lagaya ja sakta hai kya?",
-    a: "Withdrawal lagane ke liye aapko pehle profile me apna bank account ya UPI ID bind karna hota hai aur game balance create karna hota hai. Withdrawal 3 se 5 minute me process hota hai.",
-  },
-  {
-    q: "Agar registration page load na ho toh kya karein?",
-    a: "Browser cache clear karein ya Chrome Incognito tab me dmplaylogin5.com/dm-play-register open karein. Slow Wi-Fi se direct cellular 4G/5G mobile data par switch karein.",
+    q: "Kya DM Play registration 100% free hai?",
+    a: "Haan, official DMPlay website par naya account create karna 100% free hai. Koi bhi site jo signup fee maange woh fake clone hai.",
   },
 ];
 
@@ -90,24 +91,38 @@ export default function DmPlayRegisterPage() {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebPage",
+        "@id": `${siteConfig.url}/dm-play-register#webpage`,
+        url: `${siteConfig.url}/dm-play-register`,
+        name: PAGE_TITLE,
+        description: PAGE_DESC,
+        isPartOf: { "@id": `${siteConfig.url}/#website` },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${siteConfig.url}/register-screen-proof.webp`,
+        },
+        datePublished: siteConfig.publishedDate,
+        dateModified: siteConfig.lastUpdated,
+        inLanguage: "en-IN",
+      },
+      {
         "@type": "Article",
         "@id": `${siteConfig.url}/dm-play-register#article`,
-        isPartOf: {
-          "@type": "WebPage",
-          "@id": `${siteConfig.url}/dm-play-register`,
-        },
-        headline: "DM Play Register: Fast Account Sign Up & New Player Guide",
-        description:
-          "Direct DM Play register portal. Complete your mobile signup in 6 steps with verified invite code 97569840601, claim welcome bonuses, and fix OTP errors fast",
+        isPartOf: { "@id": `${siteConfig.url}/dm-play-register#webpage` },
+        headline:
+          "DM Play Registration: 60-Second Account Sign Up, Invite Code & App Setup",
+        description: PAGE_DESC,
+        image: `${siteConfig.url}/dmplay-most-popular-game-site-india.webp`,
         inLanguage: "en-IN",
-        mainEntityOfPage: `${siteConfig.url}/dm-play-register`,
-        datePublished: "2026-01-15T00:00:00Z",
-        dateModified: "2026-11-20T00:00:00Z",
-        publisher: {
+        mainEntityOfPage: `${siteConfig.url}/dm-play-register#webpage`,
+        datePublished: siteConfig.publishedDate,
+        dateModified: siteConfig.lastUpdated,
+        author: {
           "@type": "Organization",
-          name: "DM Play",
+          name: siteConfig.name,
           url: siteConfig.url,
         },
+        publisher: { "@id": `${siteConfig.url}/#organization` },
       },
       {
         "@type": "BreadcrumbList",
@@ -116,13 +131,13 @@ export default function DmPlayRegisterPage() {
           {
             "@type": "ListItem",
             position: 1,
-            name: "Home",
+            name: "DMPlay Website",
             item: siteConfig.url,
           },
           {
             "@type": "ListItem",
             position: 2,
-            name: "DM Play Register",
+            name: "DM Play Registration",
             item: `${siteConfig.url}/dm-play-register`,
           },
         ],
@@ -144,7 +159,6 @@ export default function DmPlayRegisterPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FFF7F4] text-[#1E2637]">
-      {/* JSON-LD Schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -156,7 +170,7 @@ export default function DmPlayRegisterPage() {
           <Link href="/" className="flex items-center shrink-0 transition-opacity hover:opacity-90">
             <Image
               src="/dmplay.webp"
-              alt="DMPlay Logo"
+              alt="DMPlay Official Website Logo"
               width={152}
               height={56}
               style={{ width: "140px", height: "auto" }}
@@ -164,12 +178,19 @@ export default function DmPlayRegisterPage() {
               priority
             />
           </Link>
+          <nav aria-label="Quick Guides" className="hidden md:flex items-center gap-4 text-xs font-semibold text-[#5A6578]">
+            <Link href="/" className="hover:text-[#FF5A3D] transition-colors">Home</Link>
+            <Link href="/dm-play-login" className="hover:text-[#FF5A3D] transition-colors">DM Play Login</Link>
+            <Link href="/wingo-prediction-trick" className="hover:text-[#FF5A3D] transition-colors">WinGo 30s Logic</Link>
+            <Link href="/dm-play-withdrawal" className="hover:text-[#FF5A3D] transition-colors">3-Min Withdrawal</Link>
+            <Link href="/dm-play-invitation-code" className="hover:text-[#FF5A3D] transition-colors">Invite Code</Link>
+          </nav>
           <div className="flex items-center gap-2.5">
             <Link
               href="/dm-play-login"
               className="text-xs sm:text-sm font-semibold text-[#5A6578] hover:text-[#FF5A3D] transition-colors px-2 py-1"
             >
-              Already Member? Login &rarr;
+              Login
             </Link>
             <a
               href={REGISTER_URL}
@@ -183,26 +204,23 @@ export default function DmPlayRegisterPage() {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="flex-1 py-10 sm:py-14">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumbs */}
           <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-[#717A8A]">
             <Link href="/" className="hover:text-[#FF5A3D] transition-colors">
-              Home
+              DMPlay Website
             </Link>
             <ChevronRight className="h-3 w-3" />
-            <span className="font-semibold text-[#1E2637]">DM Play Register</span>
+            <span className="font-semibold text-[#1E2637]">DM Play Registration</span>
           </nav>
 
-          {/* H1 Heading */}
           <div className="border-b border-[#F0E5E0] pb-6">
             <div className="inline-flex items-center gap-1.5 rounded-full border border-[#FFE7DF] bg-[#FFF2EE] px-3 py-1 text-xs font-bold text-[#FF5A3D] mb-3">
               <Sparkles className="h-3.5 w-3.5" />
-              Direct Sign Up Portal
+              Verified 60-Second Account Sign Up
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#1E2637]">
-              DM Play Register: Fast Account Sign Up &amp; New Player Guide
+              DM Play Registration: Fast Mobile Sign Up, Invite Code &amp; App Guide
             </h1>
           </div>
 
@@ -210,14 +228,14 @@ export default function DmPlayRegisterPage() {
           <div className="mt-8 rounded-3xl border-2 border-[#FF5A3D]/30 bg-gradient-to-br from-[#FFF5F3] via-white to-[#FFF0EC] p-6 sm:p-8 shadow-sm">
             <h2 className="text-lg sm:text-xl font-bold text-[#1E2637] flex items-center gap-2 mb-3">
               <UserPlus className="h-5 w-5 text-[#FF5A3D]" />
-              Quick Answer: Register in 45 Seconds
+              Quick Answer: Complete DM Play Registration in 45 Seconds
             </h2>
             <ol className="list-decimal pl-5 space-y-1.5 text-sm sm:text-base text-[#4A5568] font-medium">
-              <li>Open the verified sign-up gateway at <strong className="font-mono text-[#1E2637]">dmplaylogin5.com/dm-play-register</strong></li>
-              <li>Tap the direct <strong>Register Now</strong> button below to launch the secure phone sign-up form.</li>
-              <li>Enter your mobile number, set your password, confirm invite code <strong className="font-mono text-[#FF5A3D]">97569840601</strong>, and submit.</li>
+              <li>Tap <strong>Start Registration Now</strong> below to open the official <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-[#F0E5E0]">www.dmplay20.com</code> sign-up screen.</li>
+              <li>Enter your 10-digit Indian phone number and create an 8–16 character <strong>DM Play login password</strong>.</li>
+              <li>Confirm pre-filled invite code <strong className="font-mono text-[#FF5A3D]">97569840601</strong> and tap <strong>Register</strong>.</li>
             </ol>
-            <div className="mt-5">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
                 href={REGISTER_URL}
                 target="_self"
@@ -226,34 +244,37 @@ export default function DmPlayRegisterPage() {
               >
                 START REGISTRATION NOW &rarr;
               </a>
+              <Link
+                href="/dm-play-login"
+                className="inline-flex items-center justify-center rounded-2xl border border-[#F0E5E0] bg-white px-5 py-3.5 text-sm font-bold text-[#1E2637] hover:border-[#FF5A3D] hover:text-[#FF5A3D] transition-colors"
+              >
+                Already Registered? Sign In
+              </Link>
             </div>
           </div>
 
-          {/* Introduction */}
           <div className="mt-8 text-base text-[#5A6578] leading-relaxed">
             <p>
-              Completing your <strong className="text-[#1E2637]">dm play register</strong> process takes less than a minute when accessing the genuine registration gateway. Thousands of Indian players look for <strong className="text-[#1E2637]">dmplay register</strong>, <strong className="text-[#1E2637]">dmplay registration</strong>, and active <strong className="text-[#1E2637]">dm play registration link</strong> pages to claim welcome deposit bonuses. This guide walks you through every verification step, explains bonus qualification, and prevents sign-up errors. If you already have an account, visit our <Link href="/dm-play-login" className="text-[#FF5A3D] underline font-semibold">/dm-play-login</Link> portal directly.
+              Creating a new profile via <strong className="text-[#1E2637]">dm play registration</strong> (also searched as <strong className="text-[#1E2637]">dm play register</strong> or <strong className="text-[#1E2637]">dm play login register</strong>) takes less than 60 seconds on the verified <strong className="text-[#1E2637]">DMPlay website</strong>. Follow the visual steps below to bind invite code <strong className="font-mono text-[#FF5A3D]">97569840601</strong>, set up your home-screen web app, and avoid sign-up errors. Returning members can head straight to our{" "}
+              <Link href="/dm-play-login" className="text-[#FF5A3D] underline font-semibold">
+                DM Play Login &amp; Password Reset portal
+              </Link>
+              .
             </p>
           </div>
 
-          {/* Sections Stack */}
-          <div className="mt-12 space-y-12">
-            {/* Step-by-Step Registration Section */}
+          <div className="mt-12 space-y-10">
+            {/* 6-Step Registration */}
             <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
               <h2 className="text-2xl font-bold text-[#1E2637] mb-4">
                 DM Play registration in 6 steps
               </h2>
-              <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-6">
-                Follow these 6 steps to create your verified player account with 256-bit cryptographic security:
-              </p>
-
               <div className="space-y-4 text-sm sm:text-base text-[#4A5568]">
                 <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FFF9F7] border border-[#F2E8E4]">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FF5A3D] text-xs font-bold text-white">1</span>
-                  <p><strong className="text-[#1E2637]">Access the Sign-Up Form:</strong> Click the registration link at <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-[#F0E5E0]">dmplaylogin5.com</code> to open the official registration interface.</p>
+                  <p><strong className="text-[#1E2637]">Open Official Sign-Up Form:</strong> Tap the Register button on <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-[#F0E5E0]">dmplaylogin5.com</code> to launch the encrypted <code className="font-mono text-xs">dmplay20.com/#/register</code> form.</p>
                 </div>
 
-                {/* Uploaded Registration Screenshot Proof */}
                 <div className="my-5 rounded-2xl border border-[#F0E5E0] bg-[#FFFDFC] p-4 flex flex-col items-center">
                   <div className="hero-phone relative shadow-md max-w-[240px]">
                     <Image
@@ -272,211 +293,193 @@ export default function DmPlayRegisterPage() {
 
                 <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FFF9F7] border border-[#F2E8E4]">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FF5A3D] text-xs font-bold text-white">2</span>
-                  <p><strong className="text-[#1E2637]">Provide 10-Digit Mobile Number:</strong> Enter your active Indian telephone number without prefixing +91 or 0. This number binds your wallet balance and receives password recovery SMS tokens.</p>
+                  <p><strong className="text-[#1E2637]">Enter 10-Digit Mobile Number:</strong> Input your active Indian number (+91 already selected) without adding a leading zero.</p>
                 </div>
 
                 <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FFF9F7] border border-[#F2E8E4]">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FF5A3D] text-xs font-bold text-white">3</span>
-                  <p><strong className="text-[#1E2637]">Create Passphrase:</strong> Set a strong password (8–16 characters) combining lowercase letters, uppercase letters, and digits. Avoid common combinations like your birthdate.</p>
+                  <p><strong className="text-[#1E2637]">Create DM Play Login Password:</strong> Set a strong 8–16 character password mixing letters and digits.</p>
                 </div>
 
                 <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FFF9F7] border border-[#F2E8E4]">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FF5A3D] text-xs font-bold text-white">4</span>
-                  <p><strong className="text-[#1E2637]">Confirm Password:</strong> Retype your password identically to eliminate typos before submission.</p>
+                  <p><strong className="text-[#1E2637]">Confirm Password:</strong> Re-enter the exact password in the confirmation box.</p>
                 </div>
 
                 <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FFF9F7] border border-[#F2E8E4]">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FF5A3D] text-xs font-bold text-white">5</span>
-                  <p><strong className="text-[#1E2637]">Verify Invitation Code:</strong> Confirm the invite code box contains <code className="font-mono text-xs font-bold text-[#FF5A3D] bg-[#FFF2EE] px-1.5 py-0.5 rounded">97569840601</code>. Learn about commission benefits on our <Link href="/dm-play-invitation-code" className="text-[#FF5A3D] underline">/dm-play-invitation-code</Link> page.</p>
+                  <p>
+                    <strong className="text-[#1E2637]">Verify Invitation Code:</strong> Confirm{" "}
+                    <code className="font-mono text-xs font-bold text-[#FF5A3D] bg-[#FFF2EE] px-1.5 py-0.5 rounded">97569840601</code>{" "}
+                    is present (unlocks bonus tiers detailed in our{" "}
+                    <Link href="/dm-play-invitation-code" className="text-[#FF5A3D] font-semibold underline">
+                      DM Play Invitation Code Guide
+                    </Link>
+                    ).
+                  </p>
                 </div>
 
                 <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FFF9F7] border border-[#F2E8E4]">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FF5A3D] text-xs font-bold text-white">6</span>
-                  <p><strong className="text-[#1E2637]">Agree &amp; Register:</strong> Check &quot;I have read and agree Privacy Agreement&quot; and tap the red &quot;Register&quot; button. Your profile activates immediately.</p>
+                  <p><strong className="text-[#1E2637]">Agree &amp; Register:</strong> Tick the Privacy Agreement checkbox and tap <strong>Register</strong> to enter your live game lobby.</p>
                 </div>
               </div>
             </section>
 
-            {/* Real vs Fake Clone Registration Forms */}
+            {/* Real vs Fake Clone Table */}
             <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
               <h2 className="text-2xl font-bold text-[#1E2637] mb-4">
-                Real registration gateway vs fake clone forms
+                Genuine DMPlay registration vs phishing clone forms
               </h2>
-              <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-6">
-                Scammers frequently deploy clone forms to capture telephone numbers and initial recharges. Protect yourself by evaluating these technical security differences:
-              </p>
-
               <div className="overflow-x-auto rounded-2xl border border-[#F0E5E0]">
                 <table className="w-full text-left text-xs sm:text-sm border-collapse">
                   <thead>
                     <tr className="bg-[#FFF4F0] border-b border-[#F0E5E0] font-bold text-[#1E2637]">
-                      <th className="p-3.5">Security Parameter</th>
-                      <th className="p-3.5">Genuine DM Play Portal (dmplaylogin5.com)</th>
-                      <th className="p-3.5">Phishing Clone Websites</th>
+                      <th className="p-3.5">Parameter</th>
+                      <th className="p-3.5">Verified DMPlay Portal (dmplaylogin5.com)</th>
+                      <th className="p-3.5">Fake Clone Sites</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#F2E8E4] text-[#5A6578]">
                     <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#1E2637]">Registration Cost</td>
-                      <td className="p-3.5 text-[#18B660] font-semibold">100% Free Signup (Zero Registration Fees)</td>
-                      <td className="p-3.5 text-[#FB5B5B]">Demands upfront fee before account activation</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">Signup Cost</td>
+                      <td className="p-3.5 text-[#18B660] font-semibold">100% Free Registration</td>
+                      <td className="p-3.5 text-[#FB5B5B]">Demands activation fee upfront</td>
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#1E2637]">Required Details</td>
-                      <td className="p-3.5 text-[#18B660] font-semibold">Mobile number + Password only</td>
-                      <td className="p-3.5 text-[#FB5B5B]">Demands Aadhaar, PAN card, or ATM card PIN</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">Required Fields</td>
+                      <td className="p-3.5 text-[#18B660] font-semibold">Mobile Number + Password + Code 97569840601</td>
+                      <td className="p-3.5 text-[#FB5B5B]">Asks for Aadhaar, PAN, or ATM PIN</td>
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#1E2637]">Invite Code Status</td>
-                      <td className="p-3.5 text-[#18B660] font-semibold">Pre-applied verified code 97569840601</td>
-                      <td className="p-3.5 text-[#FB5B5B]">Invalid or random expired strings</td>
-                    </tr>
-                    <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#1E2637]">Browser Architecture</td>
-                      <td className="p-3.5 text-[#18B660] font-semibold">Direct web browser access, zero APK install</td>
-                      <td className="p-3.5 text-[#FB5B5B]">Forces third-party APK file download</td>
-                    </tr>
-                    <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#1E2637]">Payout Verification</td>
-                      <td className="p-3.5 text-[#18B660] font-semibold">Direct 3–5 min automated UPI settlement</td>
-                      <td className="p-3.5 text-[#FB5B5B]">Locks wallet balance behind fake taxes</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">App Setup</td>
+                      <td className="p-3.5 text-[#18B660] font-semibold">Safe Chrome/Safari PWA shortcut (0 MB)</td>
+                      <td className="p-3.5 text-[#FB5B5B]">Pushes unverified APK files</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
             </section>
 
-            {/* 6 Registration Problems and Exact Fixes */}
+            {/* 6 Registration Error Fixes */}
             <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
               <h2 className="text-2xl font-bold text-[#1E2637] mb-4">
-                6 registration problems and their exact fixes
+                6 registration problems and exact fixes
               </h2>
-              <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-6">
-                If you encounter a sign-up roadblock, identify the error and apply the immediate technical fix:
-              </p>
-
               <div className="overflow-x-auto rounded-2xl border border-[#F0E5E0]">
                 <table className="w-full text-left text-xs sm:text-sm border-collapse">
                   <thead>
                     <tr className="bg-[#FFF4F0] border-b border-[#F0E5E0] font-bold text-[#1E2637]">
                       <th className="p-3.5">#</th>
-                      <th className="p-3.5">Registration Error</th>
+                      <th className="p-3.5">Error Message</th>
                       <th className="p-3.5">Root Cause</th>
-                      <th className="p-3.5">Immediate Action / Exact Fix</th>
+                      <th className="p-3.5">Immediate Action Fix</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#F2E8E4] text-[#5A6578]">
                     <tr className="hover:bg-[#FFF9F7]">
                       <td className="p-3.5 font-bold">1</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;Phone Number Already Registered&quot;</td>
-                      <td className="p-3.5">Account previously created with this mobile number</td>
-                      <td className="p-3.5">Do not register again. Switch to <Link href="/dm-play-login" className="text-[#FF5A3D] underline">/dm-play-login</Link> or reset your password via SMS.</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;Phone Already Registered&quot;</td>
+                      <td className="p-3.5">Existing account on this SIM</td>
+                      <td className="p-3.5">Switch to <Link href="/dm-play-login" className="text-[#FF5A3D] font-semibold underline">DM Play Login</Link> or reset password via OTP.</td>
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
                       <td className="p-3.5 font-bold">2</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;SMS OTP Not Arriving&quot;</td>
-                      <td className="p-3.5">Cellular network congestion or DND spam filter</td>
-                      <td className="p-3.5">Check SMS spam folder. Wait 60s, toggle flight mode, and tap &quot;Resend OTP&quot;.</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;SMS OTP Delayed&quot;</td>
+                      <td className="p-3.5">Carrier DND congestion</td>
+                      <td className="p-3.5">Check spam SMS, toggle Flight Mode, wait 60s, and tap Resend OTP.</td>
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
                       <td className="p-3.5 font-bold">3</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;Invalid Invitation Code&quot;</td>
-                      <td className="p-3.5">Typo in code or using expired promoter string</td>
-                      <td className="p-3.5">Enter active code <code className="font-mono text-xs">97569840601</code> manually. Learn more on <Link href="/dm-play-invitation-code" className="text-[#FF5A3D] underline">/dm-play-invitation-code</Link>.</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;Invalid Invite Code&quot;</td>
+                      <td className="p-3.5">Extra space or digit typo</td>
+                      <td className="p-3.5">Paste clean code <code className="font-mono text-xs">97569840601</code> directly.</td>
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
                       <td className="p-3.5 font-bold">4</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;Password Too Weak or Mismatched&quot;</td>
-                      <td className="p-3.5">Password less than 8 characters or fields differ</td>
-                      <td className="p-3.5">Use 8–16 characters with at least one letter and one number. Confirm fields match.</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;Password Mismatch&quot;</td>
+                      <td className="p-3.5">Confirmation box differs</td>
+                      <td className="p-3.5">Tap the eye icon on both password fields and verify 8–16 alphanumeric characters.</td>
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
                       <td className="p-3.5 font-bold">5</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;Network Timeout / Anomaly&quot;</td>
-                      <td className="p-3.5">DNS caching issue on public or mobile internet</td>
-                      <td className="p-3.5">Switch from Wi-Fi to cellular 4G/5G data. Clear Chrome browser history and retry.</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;Network Timeout&quot;</td>
+                      <td className="p-3.5">Public Wi-Fi DNS block</td>
+                      <td className="p-3.5">Switch to direct 4G/5G cellular data and reload in Chrome.</td>
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
                       <td className="p-3.5 font-bold">6</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;IP Address Registration Limit Reached&quot;</td>
-                      <td className="p-3.5">Another account created on the same Wi-Fi router</td>
-                      <td className="p-3.5">Disconnect from shared Wi-Fi. Turn on mobile data and complete signup from your phone.</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;IP Limit Reached&quot;</td>
+                      <td className="p-3.5">Shared Wi-Fi router IP</td>
+                      <td className="p-3.5">Turn off Wi-Fi and register over your personal mobile SIM connection.</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
             </section>
 
-            {/* Post-Registration Checklist */}
+            {/* Post-Registration First 5 Mins */}
             <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
               <h2 className="text-2xl font-bold text-[#1E2637] mb-4">
-                Post-registration checklist: First 5 minutes
+                First 5 minutes after registration: Essential checklist
               </h2>
-              <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-4">
-                After your profile is created, execute these essential steps to secure your wallet and prepare for withdrawals:
-              </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-2xl bg-[#FFFDFC] border border-[#F0E5E0]">
                   <h3 className="font-bold text-[#1E2637] text-sm mb-1 flex items-center gap-1.5">
                     <CheckCircle2 className="h-4 w-4 text-[#18B660]" />
-                    1. Bind Bank / UPI Payout Method
+                    1. Bind UPI / Bank Card
                   </h3>
                   <p className="text-xs text-[#5A6578] leading-relaxed">
-                    Link your IFSC code or UPI ID in Account Settings. Read our <Link href="/dm-play-withdrawal" className="text-[#FF5A3D] underline">/dm-play-withdrawal</Link> guide for payout details.
+                    Set up your payout account early following our{" "}
+                    <Link href="/dm-play-withdrawal" className="text-[#FF5A3D] font-semibold underline">
+                      3-Minute Withdrawal Guide
+                    </Link>
+                    .
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-[#FFFDFC] border border-[#F0E5E0]">
                   <h3 className="font-bold text-[#1E2637] text-sm mb-1 flex items-center gap-1.5">
                     <Gift className="h-4 w-4 text-[#FF5A3D]" />
-                    2. Claim Daily Activity Bonus
+                    2. Claim Welcome &amp; Gift Perks
                   </h3>
                   <p className="text-xs text-[#5A6578] leading-relaxed">
-                    Tap &quot;Activity Center&quot; on your lobby dashboard to claim your first check-in bonus and welcome recharge perks.
+                    Open Activity Center to claim first deposit matches and daily Telegram gift codes.
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-[#FFFDFC] border border-[#F0E5E0]">
                   <h3 className="font-bold text-[#1E2637] text-sm mb-1 flex items-center gap-1.5">
                     <Sparkles className="h-4 w-4 text-[#54B0FD]" />
-                    3. Explore Game Prediction Mechanics
+                    3. Learn WinGo 30s Chart Logic
                   </h3>
                   <p className="text-xs text-[#5A6578] leading-relaxed">
-                    Review probability chart trends on our <Link href="/wingo-prediction-trick" className="text-[#FF5A3D] underline">/wingo-prediction-trick</Link> resource before placing your first order.
+                    Study parity streaks and number panel odds in our{" "}
+                    <Link href="/wingo-prediction-trick" className="text-[#FF5A3D] font-semibold underline">
+                      WinGo Prediction Logic Guide
+                    </Link>
+                    .
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-[#FFFDFC] border border-[#F0E5E0]">
                   <h3 className="font-bold text-[#1E2637] text-sm mb-1 flex items-center gap-1.5">
                     <ShieldCheck className="h-4 w-4 text-[#18B660]" />
-                    4. Join Official Community Desk
+                    4. Join Verified Telegram Desk
                   </h3>
                   <p className="text-xs text-[#5A6578] leading-relaxed">
-                    Join the <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer nofollow" className="text-[#54B0FD] underline font-semibold">Official Telegram Community</a> for game schedule notices.
+                    Connect on the{" "}
+                    <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer nofollow" className="text-[#54B0FD] underline font-semibold">
+                      Official Telegram Community
+                    </a>{" "}
+                    for real-time updates.
                   </p>
                 </div>
               </div>
             </section>
 
-            {/* Registration Security Rules */}
-            <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
-              <h2 className="text-2xl font-bold text-[#1E2637] mb-4">
-                Account safety rules for new players
-              </h2>
-              <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-4">
-                Protect your newly registered gaming account by following these 5 rules:
-              </p>
-              <ul className="list-disc pl-5 space-y-2.5 text-sm sm:text-base text-[#4A5568]">
-                <li><strong className="text-[#1E2637]">Keep Passwords Confidential:</strong> Never share your login credentials or OTP with anyone claiming to be DM Play customer support.</li>
-                <li><strong className="text-[#1E2637]">One Account Per Person:</strong> Do not create secondary profiles to bypass promotional limits; duplicate accounts will be suspended.</li>
-                <li><strong className="text-[#1E2637]">Register on Direct Cellular Data:</strong> Avoid creating accounts over open public Wi-Fi networks in railway stations or cafes.</li>
-                <li><strong className="text-[#1E2637]">Save Payout Credentials Accurately:</strong> Ensure your bank account name matches the holder identity to avoid settlement verification delays.</li>
-                <li><strong className="text-[#1E2637]">Bookmark the Verified Gateway:</strong> Save <code className="font-mono text-xs">dmplaylogin5.com</code> to your mobile home screen to bypass deceptive copycat advertisements.</li>
-              </ul>
-            </section>
-
-            {/* FAQ Section */}
+            {/* FAQ */}
             <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
               <h2 className="text-2xl font-bold text-[#1E2637] mb-6 flex items-center gap-2">
                 <HelpCircle className="h-6 w-6 text-[#FF5A3D]" />
-                FAQ
+                DM Play Registration &amp; App Setup FAQs
               </h2>
               <div className="space-y-4">
                 {faqs.map((f, i) => (
@@ -488,6 +491,9 @@ export default function DmPlayRegisterPage() {
               </div>
             </section>
 
+            {/* Related Guides Hub */}
+            <RelatedGuides currentPath="/dm-play-register" />
+
             {/* Disclaimer */}
             <section className="rounded-3xl border-2 border-[#FB5B5B]/30 bg-[#FFF5F3] p-6 sm:p-8 shadow-sm">
               <h2 className="text-xl sm:text-2xl font-bold text-[#1E2637] mb-3 flex items-center gap-2">
@@ -495,14 +501,13 @@ export default function DmPlayRegisterPage() {
                 Disclaimer
               </h2>
               <p className="text-xs sm:text-sm text-[#4A5568] leading-relaxed">
-                <strong className="text-[#1E2637]">18+ Player Advisory &amp; Statutory Notice:</strong> This portal is strictly intended for individuals aged 18 years and older residing in jurisdictions where online digital gaming is permitted by regional laws. Colour trading and online prediction games involve financial probability and risk of monetary loss. Only participate with discretionary entertainment funds that do not impact living expenses. The webmasters and technical operators of this site act solely as independent search optimization contractors and do not operate gaming platforms, accept wagers, or intermediate transactions. Users assume sole responsibility for compliance with all local laws.
+                <strong className="text-[#1E2637]">18+ Player Advisory &amp; Statutory Notice:</strong> Strictly for adults aged 18+ in permitted jurisdictions. Online prediction games involve financial risk. Play responsibly with discretionary entertainment funds only. This site is maintained by an independent technical SEO contractor and does not operate games or process funds.
               </p>
             </section>
           </div>
         </div>
       </main>
 
-      {/* Main Screen Unified 2-Column Footer */}
       <Footer />
     </div>
   );

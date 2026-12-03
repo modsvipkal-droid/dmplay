@@ -3,33 +3,35 @@ import Link from "next/link";
 import Image from "next/image";
 import { siteConfig, LOGIN_URL, TELEGRAM_URL } from "@/config/site";
 import Footer from "@/components/Footer";
+import RelatedGuides from "@/components/RelatedGuides";
 import {
   TrendingUp,
-  ShieldCheck,
   Zap,
   ChevronRight,
   AlertTriangle,
   HelpCircle,
-  ExternalLink,
-  BarChart3,
-  CheckCircle2,
   Sparkles,
+  ShieldCheck,
 } from "lucide-react";
+
+const PAGE_TITLE = "WinGo 30 Sec Prediction & 1 Min Logic: Live Chart & Panel";
+const PAGE_DESC =
+  "Master WinGo 30 sec prediction, 1-min WinGo logic, live signal chart patterns & WinGo number panel (0–9) odds on DMPlay. Avoid fake APK bots & play smart!";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Wingo Prediction Trick: 1 Min Chart Strategy & Big Small Guide",
+    absolute: PAGE_TITLE,
   },
-  description:
-    "Master the Wingo prediction trick on DM Play. Learn the 1-minute chart strategy, big small parity patterns, budget rules, and avoid fake telegram bot scams",
+  description: PAGE_DESC,
   alternates: {
     canonical: `${siteConfig.url}/wingo-prediction-trick`,
   },
   openGraph: {
-    title: "Wingo Prediction Trick: 1 Min Chart Strategy & Big Small Guide",
-    description:
-      "Master the Wingo prediction trick on DM Play. Learn the 1-minute chart strategy, big small parity patterns, budget rules, and avoid fake telegram bot scams",
+    title: PAGE_TITLE,
+    description: PAGE_DESC,
     url: `${siteConfig.url}/wingo-prediction-trick`,
+    siteName: "DMPlay (DM Play)",
+    locale: "en_IN",
     type: "article",
     images: [
       {
@@ -42,45 +44,57 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wingo Prediction Trick: 1 Min Chart Strategy & Big Small Guide",
-    description:
-      "Master the Wingo prediction trick on DM Play. Learn the 1-minute chart strategy, big small parity patterns, budget rules, and avoid fake telegram bot scams",
+    title: PAGE_TITLE,
+    description: PAGE_DESC,
     images: [`${siteConfig.url}/dmplay-most-popular-game-site-india.webp`],
   },
 };
 
+const numberPanelRows = [
+  { digit: "0", colour: "Red + Violet", bucket: "Small (0–4)", digitOdds: "9x", colourOdds: "1.5x Red / 4.5x Violet" },
+  { digit: "1", colour: "Green", bucket: "Small (0–4)", digitOdds: "9x", colourOdds: "2x Green" },
+  { digit: "2", colour: "Red", bucket: "Small (0–4)", digitOdds: "9x", colourOdds: "2x Red" },
+  { digit: "3", colour: "Green", bucket: "Small (0–4)", digitOdds: "9x", colourOdds: "2x Green" },
+  { digit: "4", colour: "Red", bucket: "Small (0–4)", digitOdds: "9x", colourOdds: "2x Red" },
+  { digit: "5", colour: "Green + Violet", bucket: "Big (5–9)", digitOdds: "9x", colourOdds: "1.5x Green / 4.5x Violet" },
+  { digit: "6", colour: "Red", bucket: "Big (5–9)", digitOdds: "9x", colourOdds: "2x Red" },
+  { digit: "7", colour: "Green", bucket: "Big (5–9)", digitOdds: "9x", colourOdds: "2x Green" },
+  { digit: "8", colour: "Red", bucket: "Big (5–9)", digitOdds: "9x", colourOdds: "2x Red" },
+  { digit: "9", colour: "Green", bucket: "Big (5–9)", digitOdds: "9x", colourOdds: "2x Green" },
+];
+
 const faqs = [
   {
-    q: "Kya Wingo 1 minute me koi guaranteed winning trick hoti hai?",
-    a: "Nahi, DM Play cryptographically certified Random Number Generator (RNG) par kaam karta hai, isliye koi bhi 100% guaranteed trick nahi hoti. Safal khiladi chart trend analysis aur strict budget management par rely karte hain.",
+    q: "WinGo 30 sec prediction aur WinGo 1 minute mode me kaunsa best hai?",
+    a: "WinGo 30 sec prediction rapid action rounds (har 30 second me auto number live reveal) ke liye popular hai, jabki WinGo 1 minute mode me aapko pichhle 20 rounds ka chart logic aur Big/Small streak aaram se analyze karne ke liye 55 seconds milte hain.",
   },
   {
-    q: "Wingo colour prediction chart ko kaise read karein?",
-    a: "Chart me pichhle 10 se 20 rounds ke outcome dekhein. Check karein ki Red ya Green ka continuous streak chal raha hai ya 1-by-1 alternate pattern (Red-Green-Red). Trend ke anusaar disciplined orders place karein.",
+    q: "WinGo logic aur colour prediction chart ko sahi tarike se kaise read karein?",
+    a: "WinGo logic ka core rule hai pichhle 10–20 period IDs me active formation pehchanna: 1-1 Alternate (Red-Green-Red), 2-2 Pair (Red-Red-Green-Green), ya Dragon Streak (5+ same outcomes). Jab chart choppy/random ho toh 2–3 rounds skip karke clear pattern ka wait karein.",
   },
   {
-    q: "Wingo Big Small game me kya probability hoti hai?",
-    a: "Big (numbers 5-9) aur Small (numbers 0-4) me 50/50 probability distribution hota hai. Isme 2x multiplier milta hai, jo naye khiladiyon ke liye balanced risk option maana jaata hai.",
+    q: "WinGo number panel (0 se 9) me Big, Small aur Violet kaise kaam karta hai?",
+    a: "WinGo number panel me digits 0, 1, 2, 3, 4 'Small' hote hain aur 5, 6, 7, 8, 9 'Big' hote hain (2x payout). Digit 0 par Red + Violet aur Digit 5 par Green + Violet aata hai (4.5x Violet payout), jabki exact digit match par 9x return milta hai.",
   },
   {
-    q: "Kya Telegram prediction channels par vishwas karna chahiye?",
-    a: "Kisi bhi aisi channel par bharosa na karein jo guaranteed results ya paid mod hack APKs bechti hai. Official Telegram group sirf genuine analytical community discussion ke liye use karein.",
+    q: "Kya 'WinGo 30sec prediction tool', 'WinGo AI prediction live' ya '1 minute free APK' sach me kaam karte hain?",
+    a: "Nahi. DMPlay server-side cryptographic RNG par chalta hai jiska agla auto number live draw kisi external APK ya AI hack bot ko pehle se pata nahi ho sakta. Unknown 'free prediction APK' files phone data chura sakti hain — hamesha in-game live Trend Chart aur discipline par bharosa karein.",
   },
   {
-    q: "Wingo me loss recovery ke liye kaunsa formula best hai?",
-    a: "Level-based budget plan (jaise 1x-3x-9x multi-tier capital allocation) sabse popular formula hai. Par hamesha apna maximum loss limit pehle se tay karein aur limit cross hone par play pause karein.",
+    q: "WinGo live signal ke liye official community kahan milegi?",
+    a: "Paid VIP signal scams se bachein. Free community chart discussions, gift code alerts aur platform updates ke liye sirf official DMPlay Telegram channel join karein aur apna khud ka stop-loss budget maintain karein.",
   },
   {
-    q: "Violet colour kab aata hai aur iska payout kitna hai?",
-    a: "Violet colour tab draw hota hai jab result number 0 ya 5 aata hai. 0 par Red + Violet aur 5 par Green + Violet banta hai. Violet predict karne par 4.5x multiplier return milta hai.",
+    q: "WinGo Big Small game me loss control karne ka best budget plan kya hai?",
+    a: "Apne total gaming wallet ko kam se kam 7 stages (jaise ₹10, ₹30, ₹90, ₹270...) me divide karein aur kisi bhi single round me balance ka 2%–5% se zyada risk na lein. Daily profit target ya stop-loss hit hote hi session close karein.",
   },
   {
-    q: "Wingo 30s aur Wingo 1 minute me kya antar hai?",
-    a: "Wingo 30s me har 30 seconds me rapid countdown draw hota hai, jabki Wingo 1 min me 60 seconds ka analytical time milta hai jisme khiladi chart trend ko aaram se dekh sakte hain.",
+    q: "Kya bina app download kiye browser par WinGo 30s fast chalta hai?",
+    a: "Haan, DMPlay website HTML5 WebSocket par <45ms latency ke sath chalti hai, isliye WinGo 30 sec countdown bina kisi frame lag ke Chrome aur Safari me real-time sync rehta hai.",
   },
   {
-    q: "Wingo game me jeeta hua paisa kitne time me withdraw hota hai?",
-    a: "DM Play par Wingo se jeeti hui rashi 3 se 5 minute ke andar seedhe aapke bank account ya UPI me transfer ho jaati hai. Detail ke liye hamara withdrawal guide dekhein.",
+    q: "WinGo se jeeta hua balance kitne minute me bank me withdraw hota hai?",
+    a: "DMPlay par ₹110 se upar ka WinGo balance automated UPI aur IMPS gateway ke zariye 3 se 5 minute me 0% fee ke sath aapke bank account me credit ho jaata hai.",
   },
 ];
 
@@ -89,24 +103,38 @@ export default function WingoPredictionTrickPage() {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebPage",
+        "@id": `${siteConfig.url}/wingo-prediction-trick#webpage`,
+        url: `${siteConfig.url}/wingo-prediction-trick`,
+        name: PAGE_TITLE,
+        description: PAGE_DESC,
+        isPartOf: { "@id": `${siteConfig.url}/#website` },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${siteConfig.url}/step3-wingo.webp`,
+        },
+        datePublished: siteConfig.publishedDate,
+        dateModified: siteConfig.lastUpdated,
+        inLanguage: "en-IN",
+      },
+      {
         "@type": "Article",
         "@id": `${siteConfig.url}/wingo-prediction-trick#article`,
-        isPartOf: {
-          "@type": "WebPage",
-          "@id": `${siteConfig.url}/wingo-prediction-trick`,
-        },
-        headline: "Wingo Prediction Trick: 1 Minute Chart Trends & Big Small Game Guide",
-        description:
-          "Master the Wingo prediction trick on DM Play. Learn the 1-minute chart strategy, big small parity patterns, budget rules, and avoid fake telegram bot scams",
+        isPartOf: { "@id": `${siteConfig.url}/wingo-prediction-trick#webpage` },
+        headline:
+          "WinGo 30 Sec & 1 Minute Prediction Trick: Chart Logic, Number Panel & Signal Guide",
+        description: PAGE_DESC,
+        image: `${siteConfig.url}/dmplay-most-popular-game-site-india.webp`,
         inLanguage: "en-IN",
-        mainEntityOfPage: `${siteConfig.url}/wingo-prediction-trick`,
-        datePublished: "2026-01-15T00:00:00Z",
-        dateModified: "2026-11-20T00:00:00Z",
-        publisher: {
+        mainEntityOfPage: `${siteConfig.url}/wingo-prediction-trick#webpage`,
+        datePublished: siteConfig.publishedDate,
+        dateModified: siteConfig.lastUpdated,
+        author: {
           "@type": "Organization",
-          name: "DM Play",
+          name: siteConfig.name,
           url: siteConfig.url,
         },
+        publisher: { "@id": `${siteConfig.url}/#organization` },
       },
       {
         "@type": "BreadcrumbList",
@@ -115,13 +143,13 @@ export default function WingoPredictionTrickPage() {
           {
             "@type": "ListItem",
             position: 1,
-            name: "Home",
+            name: "DMPlay Website",
             item: siteConfig.url,
           },
           {
             "@type": "ListItem",
             position: 2,
-            name: "Wingo Prediction Trick",
+            name: "WinGo 30s Prediction & Logic",
             item: `${siteConfig.url}/wingo-prediction-trick`,
           },
         ],
@@ -143,7 +171,6 @@ export default function WingoPredictionTrickPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FFF7F4] text-[#1E2637]">
-      {/* JSON-LD Schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -155,7 +182,7 @@ export default function WingoPredictionTrickPage() {
           <Link href="/" className="flex items-center shrink-0 transition-opacity hover:opacity-90">
             <Image
               src="/dmplay.webp"
-              alt="DMPlay Logo"
+              alt="DMPlay Official Website Logo"
               width={152}
               height={56}
               style={{ width: "140px", height: "auto" }}
@@ -163,12 +190,19 @@ export default function WingoPredictionTrickPage() {
               priority
             />
           </Link>
+          <nav aria-label="Quick Guides" className="hidden md:flex items-center gap-4 text-xs font-semibold text-[#5A6578]">
+            <Link href="/" className="hover:text-[#FF5A3D] transition-colors">Home</Link>
+            <Link href="/dm-play-login" className="hover:text-[#FF5A3D] transition-colors">DM Play Login</Link>
+            <Link href="/dm-play-register" className="hover:text-[#FF5A3D] transition-colors">Registration</Link>
+            <Link href="/dm-play-withdrawal" className="hover:text-[#FF5A3D] transition-colors">3-Min Withdrawal</Link>
+            <Link href="/dm-play-invitation-code" className="hover:text-[#FF5A3D] transition-colors">Invite Code</Link>
+          </nav>
           <div className="flex items-center gap-2.5">
             <Link
               href="/dm-play-login"
               className="text-xs sm:text-sm font-semibold text-[#5A6578] hover:text-[#FF5A3D] transition-colors px-2 py-1"
             >
-              &larr; Login
+              Login
             </Link>
             <a
               href={LOGIN_URL}
@@ -182,26 +216,23 @@ export default function WingoPredictionTrickPage() {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="flex-1 py-10 sm:py-14">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumbs */}
           <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-[#717A8A]">
             <Link href="/" className="hover:text-[#FF5A3D] transition-colors">
-              Home
+              DMPlay Website
             </Link>
             <ChevronRight className="h-3 w-3" />
-            <span className="font-semibold text-[#1E2637]">Wingo Prediction Trick</span>
+            <span className="font-semibold text-[#1E2637]">WinGo 30s Prediction &amp; Logic</span>
           </nav>
 
-          {/* H1 Heading */}
           <div className="border-b border-[#F0E5E0] pb-6">
             <div className="inline-flex items-center gap-1.5 rounded-full border border-[#FFE7DF] bg-[#FFF2EE] px-3 py-1 text-xs font-bold text-[#FF5A3D] mb-3">
               <TrendingUp className="h-3.5 w-3.5" />
-              Strategic Analytical Gaming
+              WinGo 30s &bull; 1-Min Logic &bull; Number Panel (0–9)
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#1E2637]">
-              Wingo Prediction Trick: 1 Minute Chart Trends &amp; Big Small Game Guide
+              WinGo 30 Sec &amp; 1 Minute Prediction Trick: Chart Logic, Number Panel &amp; Signal Guide
             </h1>
           </div>
 
@@ -209,48 +240,62 @@ export default function WingoPredictionTrickPage() {
           <div className="mt-8 rounded-3xl border-2 border-[#FF5A3D]/30 bg-gradient-to-br from-[#FFF5F3] via-white to-[#FFF0EC] p-6 sm:p-8 shadow-sm">
             <h2 className="text-lg sm:text-xl font-bold text-[#1E2637] flex items-center gap-2 mb-3">
               <Sparkles className="h-5 w-5 text-[#FF5A3D]" />
-              Quick Summary: Core Wingo Analytical Strategy
+              Quick Summary: 3-Rule WinGo Logic Framework
             </h2>
             <ol className="list-decimal pl-5 space-y-1.5 text-sm sm:text-base text-[#4A5568] font-medium">
-              <li>Track the <strong>colour prediction chart</strong>: Look for streak repetitions (Dragon patterns) and parity alternates (1-by-1 cycles).</li>
-              <li>Favor the <strong>Big Small game</strong>: 50/50 probability offers predictable variance compared to single digits.</li>
-              <li>Employ strict capital allocation: Divide balance into at least 7 stages to handle statistical swings without emotional tilt.</li>
+              <li>
+                <strong>Read the 20-Period Chart First:</strong> Before entering any <strong>WinGo 30 sec prediction</strong> or 1-minute draw, check whether outcomes are in a 1-1 alternate, 2-2 pair, or Dragon streak.
+              </li>
+              <li>
+                <strong>Use the WinGo Number Panel Smartly:</strong> Stick to 50/50 parity buckets (Big 5–9 / Small 0–4 or Green/Red at 2x) for base consistency; reserve 0–9 exact balls (9x) for tiny bonus stakes.
+              </li>
+              <li>
+                <strong>Protect Your Capital (7-Stage Rule):</strong> Split your balance across 7 stages and never install fake &ldquo;100% AI prediction APK&rdquo; tools.
+              </li>
             </ol>
-            <div className="mt-5">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
                 href={LOGIN_URL}
                 target="_self"
                 rel="noopener noreferrer nofollow sponsored"
                 className="inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-[#FF8C67] to-[#FF5A3D] px-8 py-3.5 text-base font-extrabold text-white shadow-md transition-all hover:scale-[1.02] hover:shadow-lg"
               >
-                LAUNCH WINGO INTERFACE &rarr;
+                OPEN LIVE WINGO CHART &rarr;
               </a>
+              <Link
+                href="/dm-play-register"
+                className="inline-flex items-center justify-center rounded-2xl border border-[#F0E5E0] bg-white px-5 py-3.5 text-sm font-bold text-[#1E2637] hover:border-[#FF5A3D] hover:text-[#FF5A3D] transition-colors"
+              >
+                New Player? Register (Code 97569840601)
+              </Link>
             </div>
           </div>
 
-          {/* Introduction */}
           <div className="mt-8 text-base text-[#5A6578] leading-relaxed">
             <p>
-              In colour prediction gaming, understanding mathematical probability separates disciplined participants from arbitrary guessers. Search queries for <strong className="text-[#1E2637]">wingo prediction trick</strong>, <strong className="text-[#1E2637]">wingo 1 minute trick</strong>, <strong className="text-[#1E2637]">wingo big small trick</strong>, and <strong className="text-[#1E2637]">wingo colour prediction</strong> are amongst the highest volume terms in Indian online gaming. This guide breaks down genuine chart analysis methods, odds calculation, and risk budgeting. For account setup or login, access our <Link href="/dm-play-login" className="text-[#FF5A3D] underline font-semibold">/dm-play-login</Link> and <Link href="/dm-play-register" className="text-[#FF5A3D] underline font-semibold">/dm-play-register</Link> gateways.
+              Whether you are researching <strong className="text-[#1E2637]">wingo 30 sec prediction</strong>, core <strong className="text-[#1E2637]">wingo logic</strong>, how the <strong className="text-[#1E2637]">wingo number panel</strong> maps digits 0–9, or evaluating <strong className="text-[#1E2637]">wingo live signal</strong> groups, mathematical discipline beats blind guessing every single session. Below is the complete breakdown of DMPlay&apos;s live WinGo rooms, chart trend structures, and bankroll protection rules. Need to sign in first? Visit our{" "}
+              <Link href="/dm-play-login" className="text-[#FF5A3D] underline font-semibold">
+                DM Play Login &amp; App Guide
+              </Link>
+              .
             </p>
           </div>
 
-          {/* Sections Stack */}
-          <div className="mt-12 space-y-12">
-            {/* Live Interface Screenshot */}
+          <div className="mt-12 space-y-10">
+            {/* Section 1: 30s vs 1m Interface */}
             <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
               <h2 className="text-2xl font-bold text-[#1E2637] mb-4">
-                Wingo interface &amp; countdown mechanics explained
+                WinGo 30 sec prediction vs 1-minute mode: Live interface &amp; timer rules
               </h2>
               <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-6">
-                Wingo operates in fixed interval draw cycles: 30 seconds, 1 minute, 3 minutes, and 5 minutes. Below is the authentic live interface:
+                DMPlay hosts four synchronized rooms — <strong>WinGo 30sec</strong>, <strong>WinGo 1Min</strong>, <strong>WinGo 3Min</strong>, and <strong>WinGo 5Min</strong> — each generating a real-time <strong>wingo auto number live</strong> draw at zero on the clock:
               </p>
 
               <div className="rounded-2xl border border-[#F0E5E0] bg-[#FFFDFC] p-6 flex flex-col sm:flex-row items-center justify-center gap-6">
                 <div className="hero-phone relative shadow-md max-w-[200px]">
                   <Image
                     src="/step3-wingo.webp"
-                    alt="DM Play Live WinGo Colour Trading Interface"
+                    alt="DMPlay Live WinGo 30 Sec Prediction Interface and Number Panel"
                     width={200}
                     height={400}
                     style={{ width: "100%", height: "auto" }}
@@ -260,185 +305,159 @@ export default function WingoPredictionTrickPage() {
                 <div className="space-y-3 text-xs sm:text-sm text-[#4A5568]">
                   <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF2EE] px-3 py-1 font-bold text-[#FF5A3D]">
                     <Zap className="h-4 w-4" />
-                    Live Interface Components
+                    Live WinGo Room Controls
                   </div>
-                  <p><strong className="text-[#1E2637]">Countdown Clock:</strong> Real-time timer with final 5-second locking buffer.</p>
-                  <p><strong className="text-[#1E2637]">Primary Selectors:</strong> Green, Violet, and Red color buttons with instant multiplier multipliers.</p>
-                  <p><strong className="text-[#1E2637]">Numerical Board:</strong> Single digits 0 through 9 yielding up to 9x payout return.</p>
-                  <p><strong className="text-[#1E2637]">Big / Small Selectors:</strong> 50/50 probability buckets (Big 5–9, Small 0–4).</p>
-                  <p><strong className="text-[#1E2637]">Trend Chart Tab:</strong> Historical record of the last 100 round draws.</p>
+                  <p><strong className="text-[#1E2637]">WinGo 30 Sec Mode:</strong> 25-second entry window + final 5-second lock buffer; 120 draws per hour for rapid streak tracking.</p>
+                  <p><strong className="text-[#1E2637]">WinGo 1 Minute Mode:</strong> 55-second analytical window + 5-second lock; ideal for reading the 100-period Trend Chart calmly.</p>
+                  <p><strong className="text-[#1E2637]">Colour &amp; Big/Small Bar:</strong> Instant selectors for Green, Violet, Red, Big (5–9), and Small (0–4).</p>
+                  <p><strong className="text-[#1E2637]">WinGo Number Panel (0–9):</strong> Ten colour-coded balls paying 9x on exact single-digit matches.</p>
                 </div>
               </div>
             </section>
 
-            {/* Wingo 1 Minute Trick & Chart Trends */}
+            {/* Section 2: Core WinGo Logic */}
             <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
               <h2 className="text-2xl font-bold text-[#1E2637] mb-4">
-                Wingo 1 minute trick: Reading the colour prediction chart
+                Core WinGo logic: 4 chart trend formations to spot live
               </h2>
               <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-6">
-                The essence of the <strong className="text-[#1E2637]">wingo 1 minute trick</strong> is recognizing streak formations on the historical chart rather than predicting isolated outcomes:
+                Authentic <strong className="text-[#1E2637]">wingo logic</strong> and the <strong className="text-[#1E2637]">wingo 1 minute trick</strong> rely on observing the built-in <em>Game History</em> &amp; <em>Chart</em> tabs inside DMPlay rather than external guesswork:
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-2xl bg-[#FFFDFC] border border-[#F0E5E0]">
-                  <h3 className="font-bold text-[#1E2637] text-sm mb-1 text-green-700">
-                    1. The Parity Alternate Pattern (1-1)
+                  <h3 className="font-bold text-sm mb-1 text-green-700">
+                    1. Single-Step Alternate (1-1 Ping-Pong)
                   </h3>
                   <p className="text-xs text-[#5A6578] leading-relaxed">
-                    Occurs when outcomes flip continuously: Red &rarr; Green &rarr; Red &rarr; Green. When this sequence repeats 3 consecutive times, trend followers participate in the continuation until broken.
+                    Outcomes alternate cleanly: Big &rarr; Small &rarr; Big &rarr; Small (or Red &rarr; Green &rarr; Red). Once 3 flips appear back-to-back, follow the flip with Stage-1 sizing until it breaks.
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-[#FFFDFC] border border-[#F0E5E0]">
-                  <h3 className="font-bold text-[#1E2637] text-sm mb-1 text-blue-700">
-                    2. The Double Pair Pattern (2-2)
+                  <h3 className="font-bold text-sm mb-1 text-blue-700">
+                    2. Twin-Block Pair Logic (2-2 Cycle)
                   </h3>
                   <p className="text-xs text-[#5A6578] leading-relaxed">
-                    Occurs when colours appear in pairs: Red-Red followed by Green-Green. Recognizing a 2-2 pattern allows disciplined timing for second-stage participation.
+                    Results land in tidy pairs: Small-Small &rarr; Big-Big &rarr; Small-Small. Enter on the second half of a forming pair and pause immediately if a third repeat starts a streak.
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-[#FFFDFC] border border-[#F0E5E0]">
-                  <h3 className="font-bold text-[#1E2637] text-sm mb-1 text-purple-700">
-                    3. The Dragon Streak Pattern (Continuous)
+                  <h3 className="font-bold text-sm mb-1 text-purple-700">
+                    3. Dragon Run (4+ Continuous Streak)
                   </h3>
                   <p className="text-xs text-[#5A6578] leading-relaxed">
-                    A sequence of 5 or more identical colours in a row (e.g. 6 consecutive Greens). The classic statistical rule is: <em>never fight the dragon</em>; ride the streak with minimal stake.
+                    When 4 or more identical outcomes appear in a row (e.g., 5 Greens or 6 Bigs), never bet heavily against the streak trying to &ldquo;force&rdquo; a reversal — either ride with flat minimum stake or wait it out.
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-[#FFFDFC] border border-[#F0E5E0]">
-                  <h3 className="font-bold text-[#1E2637] text-sm mb-1 text-amber-700">
-                    4. The Mirror Breakout Pattern (3-1-3)
+                  <h3 className="font-bold text-sm mb-1 text-amber-700">
+                    4. 3-1-3 Mirror Continuation
                   </h3>
                   <p className="text-xs text-[#5A6578] leading-relaxed">
-                    Three identical colours broken by an isolated single opposite colour before returning to the original dominant colour.
+                    Three dominant draws interrupted by one opposite draw (e.g., Red-Red-Red &rarr; Green &rarr; Red). Frequent in both WinGo 30s and 1Min parity tables.
                   </p>
                 </div>
               </div>
             </section>
 
-            {/* Wingo Multipliers & Payout Structure */}
+            {/* Section 3: Complete 0-9 WinGo Number Panel Table */}
             <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
               <h2 className="text-2xl font-bold text-[#1E2637] mb-4">
-                Wingo payout multipliers &amp; statistical probability
+                Complete WinGo number panel (0–9) &amp; payout multiplier matrix
               </h2>
               <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-6">
-                Understand exact multiplier ratios before placing orders:
+                Every <strong className="text-[#1E2637]">wingo auto number live</strong> draw produces one digit from <strong>0 to 9</strong>, which simultaneously settles Digit, Colour, Violet, and Big/Small entries according to this exact <strong className="text-[#1E2637]">wingo number panel</strong> chart:
               </p>
 
               <div className="overflow-x-auto rounded-2xl border border-[#F0E5E0]">
                 <table className="w-full text-left text-xs sm:text-sm border-collapse">
                   <thead>
                     <tr className="bg-[#FFF4F0] border-b border-[#F0E5E0] font-bold text-[#1E2637]">
-                      <th className="p-3.5">Selection</th>
-                      <th className="p-3.5">Winning Numbers</th>
-                      <th className="p-3.5">Payout Multiplier</th>
-                      <th className="p-3.5">Statistical Nature</th>
+                      <th className="p-3">Panel Digit</th>
+                      <th className="p-3">Winning Colour</th>
+                      <th className="p-3">Big / Small (2x)</th>
+                      <th className="p-3">Exact Digit Odds</th>
+                      <th className="p-3">Colour Settlement</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#F2E8E4] text-[#5A6578]">
-                    <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#18B660]">Green</td>
-                      <td className="p-3.5">1, 3, 7, 9 (and 5 with Violet)</td>
-                      <td className="p-3.5 font-semibold text-[#18B660]">2x (or 1.5x with Violet)</td>
-                      <td className="p-3.5">High frequency outcome</td>
-                    </tr>
-                    <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#FB5B5B]">Red</td>
-                      <td className="p-3.5">2, 4, 6, 8 (and 0 with Violet)</td>
-                      <td className="p-3.5 font-semibold text-[#FB5B5B]">2x (or 1.5x with Violet)</td>
-                      <td className="p-3.5">High frequency outcome</td>
-                    </tr>
-                    <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#B659FE]">Violet</td>
-                      <td className="p-3.5">0 or 5</td>
-                      <td className="p-3.5 font-semibold text-[#B659FE]">4.5x Multiplier</td>
-                      <td className="p-3.5">Appears alongside Red (0) or Green (5)</td>
-                    </tr>
-                    <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#54B0FD]">Big / Small</td>
-                      <td className="p-3.5">Big (5-9) | Small (0-4)</td>
-                      <td className="p-3.5 font-semibold text-[#54B0FD]">2x Multiplier</td>
-                      <td className="p-3.5">Even 50/50 probability distribution</td>
-                    </tr>
-                    <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#1E2637]">Exact Number</td>
-                      <td className="p-3.5">Exact single digit (0–9)</td>
-                      <td className="p-3.5 font-bold text-[#FF5A3D]">9x Multiplier</td>
-                      <td className="p-3.5">Higher risk, maximum yield</td>
-                    </tr>
+                    {numberPanelRows.map((row) => (
+                      <tr key={row.digit} className="hover:bg-[#FFF9F7]">
+                        <td className="p-3 font-mono font-extrabold text-[#1E2637]">{row.digit}</td>
+                        <td className="p-3 font-semibold text-[#1E2637]">{row.colour}</td>
+                        <td className="p-3">{row.bucket}</td>
+                        <td className="p-3 font-bold text-[#FF5A3D]">{row.digitOdds}</td>
+                        <td className="p-3 text-xs">{row.colourOdds}</td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
             </section>
 
-            {/* 6 Common Prediction Mistakes and Fixes */}
+            {/* Section 4: WinGo Live Signal, 30sec Tool & AI Free APK Reality */}
             <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
-              <h2 className="text-2xl font-bold text-[#1E2637] mb-4">
-                6 prediction mistakes and their exact fixes
+              <h2 className="text-2xl font-bold text-[#1E2637] mb-4 flex items-center gap-2">
+                <ShieldCheck className="h-6 w-6 text-[#18B660]" />
+                WinGo live signal, 30sec prediction tools &amp; &ldquo;free APK&rdquo; safety check
               </h2>
-              <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-6">
-                Avoid the most frequent behavioral pitfalls that cause player losses:
+              <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-5">
+                Thousands of players search daily for a <strong className="text-[#1E2637]">wingo 30sec prediction tool</strong>, <strong className="text-[#1E2637]">wingo live signal</strong>, <strong className="text-[#1E2637]">wingo ai prediction live</strong>, or <strong className="text-[#1E2637]">wingo 1 minute prediction live free apk</strong>. Know the exact difference between safe analytical tracking and dangerous scams:
               </p>
 
               <div className="overflow-x-auto rounded-2xl border border-[#F0E5E0]">
                 <table className="w-full text-left text-xs sm:text-sm border-collapse">
                   <thead>
                     <tr className="bg-[#FFF4F0] border-b border-[#F0E5E0] font-bold text-[#1E2637]">
-                      <th className="p-3.5">#</th>
-                      <th className="p-3.5">Common Player Mistake</th>
-                      <th className="p-3.5">Psychological Cause</th>
-                      <th className="p-3.5">Immediate Action / Exact Fix</th>
+                      <th className="p-3.5">Tool / Signal Type</th>
+                      <th className="p-3.5">How It Actually Works</th>
+                      <th className="p-3.5">Safety Verdict</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#F2E8E4] text-[#5A6578]">
                     <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold">1</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">Chasing Losses (Emotional Tilt)</td>
-                      <td className="p-3.5">Frustration over unexpected streak break</td>
-                      <td className="p-3.5">Set a strict daily stop-loss. Walk away after 3 consecutive wrong rounds.</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">In-Game DMPlay Trend Chart</td>
+                      <td className="p-3.5">Displays verified 100-period Red/Green, Big/Small &amp; digit distribution in real time</td>
+                      <td className="p-3.5 text-[#18B660] font-bold">100% Safe &amp; Official</td>
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold">2</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">Trusting &quot;100% Hack Bots&quot;</td>
-                      <td className="p-3.5">Believing fake Telegram promoter claims</td>
-                      <td className="p-3.5">Certified RNG cannot be hacked. Never buy paid software or mod APKs.</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">Official Telegram Community Signals</td>
+                      <td className="p-3.5">Shared session schedules, chart discussions &amp; daily gift code drops</td>
+                      <td className="p-3.5 text-[#18B660] font-bold">Safe Reference (Use Stop-Loss)</td>
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold">3</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">All-In Single Round Wagers</td>
-                      <td className="p-3.5">Impatience to double money instantly</td>
-                      <td className="p-3.5">Never bet more than 2% to 5% of your total wallet balance in any single round.</td>
-                    </tr>
-                    <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold">4</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">Ignoring Chart History</td>
-                      <td className="p-3.5">Placing orders purely on random gut feelings</td>
-                      <td className="p-3.5">Always review the last 15 outcomes before participating in a cycle.</td>
-                    </tr>
-                    <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold">5</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">Not Withdrawing Earnings</td>
-                      <td className="p-3.5">Greed to keep compounding profits</td>
-                      <td className="p-3.5">Regularly transfer earnings to your bank via <Link href="/dm-play-withdrawal" className="text-[#FF5A3D] underline">/dm-play-withdrawal</Link>.</td>
-                    </tr>
-                    <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold">6</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">Playing on Unverified Clone Sites</td>
-                      <td className="p-3.5">Clicking third-party scam redirection ads</td>
-                      <td className="p-3.5">Verify SSL certificate on <Link href="/dm-play-login" className="text-[#FF5A3D] underline">/dm-play-login</Link> before entering credentials.</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;WinGo AI Hack / Mod Free APK&quot;</td>
+                      <td className="p-3.5">Fake overlay apps claiming 100% server seed reading; often steal SMS OTPs</td>
+                      <td className="p-3.5 text-[#FB5B5B] font-bold">Dangerous Scam — Never Install</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
+
+              <p className="mt-4 text-xs sm:text-sm text-[#5A6578]">
+                Join verified community updates on the{" "}
+                <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer nofollow" className="text-[#54B0FD] font-bold underline">
+                  Official DMPlay Telegram Channel
+                </a>{" "}
+                and redeem active bonuses via our{" "}
+                <Link href="/dm-play-invitation-code" className="text-[#FF5A3D] font-semibold underline">
+                  DM Play Invitation &amp; Gift Code Guide
+                </Link>
+                .
+              </p>
             </section>
 
-            {/* Capital Allocation & Staking Strategy */}
+            {/* Section 5: 7-Stage Budgeting + Withdrawal Discipline */}
             <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
               <h2 className="text-2xl font-bold text-[#1E2637] mb-4">
-                Disciplined 7-stage capital budgeting model
+                Disciplined 7-stage bankroll budgeting &amp; profit cashout rule
               </h2>
               <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-4">
-                Professional statistical gaming relies on surviving negative variance. Divide your capital into 7 controlled stages:
+                Statistical variance means losing streaks happen in every RNG game. Keep your base unit tiny so your total balance comfortably covers 7 stages, and withdraw surplus profits promptly via{" "}
+                <Link href="/dm-play-withdrawal" className="text-[#FF5A3D] font-semibold underline">
+                  3-Minute UPI Withdrawal
+                </Link>
+                :
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
                 <div className="p-3 rounded-2xl bg-[#FFF9F7] border border-[#F2E8E4]">
@@ -470,20 +489,20 @@ export default function WingoPredictionTrickPage() {
                   <span className="text-base font-bold text-[#1E2637]">₹7,290</span>
                 </div>
                 <div className="p-3 rounded-2xl bg-[#EAF8F0] border border-[#BDE8D0]">
-                  <span className="block text-xs text-[#18B660]">Recovery</span>
-                  <span className="text-base font-bold text-[#18B660]">Balanced</span>
+                  <span className="block text-xs text-[#18B660]">Reset Rule</span>
+                  <span className="text-base font-bold text-[#18B660]">Back to ₹10</span>
                 </div>
               </div>
               <p className="mt-4 text-xs text-[#5A6578]">
-                *Advisory: Never borrow money to play. Staking models assist with probability distribution but do not eliminate the fundamental risk of chance-based games.
+                *Advisory: Staking plans organize bankroll pace but never guarantee profits in chance-based RNG rounds. Always stop immediately if your daily stop-loss cap is reached.
               </p>
             </section>
 
-            {/* FAQ Section */}
+            {/* FAQ */}
             <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
               <h2 className="text-2xl font-bold text-[#1E2637] mb-6 flex items-center gap-2">
                 <HelpCircle className="h-6 w-6 text-[#FF5A3D]" />
-                FAQ
+                WinGo 30s Prediction, Logic, Signal &amp; Panel FAQs
               </h2>
               <div className="space-y-4">
                 {faqs.map((f, i) => (
@@ -495,6 +514,9 @@ export default function WingoPredictionTrickPage() {
               </div>
             </section>
 
+            {/* Related Guides Hub */}
+            <RelatedGuides currentPath="/wingo-prediction-trick" />
+
             {/* Disclaimer */}
             <section className="rounded-3xl border-2 border-[#FB5B5B]/30 bg-[#FFF5F3] p-6 sm:p-8 shadow-sm">
               <h2 className="text-xl sm:text-2xl font-bold text-[#1E2637] mb-3 flex items-center gap-2">
@@ -502,14 +524,13 @@ export default function WingoPredictionTrickPage() {
                 Disclaimer
               </h2>
               <p className="text-xs sm:text-sm text-[#4A5568] leading-relaxed">
-                <strong className="text-[#1E2637]">18+ Player Advisory &amp; Statutory Notice:</strong> This portal is strictly intended for individuals aged 18 years and older residing in jurisdictions where online digital gaming is permitted by regional laws. Colour trading and online prediction games involve financial probability and risk of monetary loss. Only participate with discretionary entertainment funds that do not impact living expenses. The webmasters and technical operators of this site act solely as independent search optimization contractors and do not operate gaming platforms, accept wagers, or intermediate transactions. Users assume sole responsibility for compliance with all local laws.
+                <strong className="text-[#1E2637]">18+ Player Advisory &amp; Statutory Notice:</strong> Strictly for adults aged 18+ in permitted jurisdictions. Colour prediction games are chance-based and carry risk of financial loss. Never borrow money to play or believe guaranteed profit claims. Maintained by an independent technical SEO contractor.
               </p>
             </section>
           </div>
         </div>
       </main>
 
-      {/* Main Screen Unified 2-Column Footer */}
       <Footer />
     </div>
   );

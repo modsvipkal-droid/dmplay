@@ -14,11 +14,11 @@ export default function Footer() {
           <Link
             href="/"
             className="inline-block transition-opacity hover:opacity-95"
-            aria-label="DMPlay Home"
+            aria-label="DMPlay Official Website Home"
           >
             <Image
               src="/dmplay.webp"
-              alt="DMPlay Logo"
+              alt="DMPlay Official Website Logo"
               width={152}
               height={56}
               style={{ width: "auto", height: "40px" }}
@@ -26,7 +26,7 @@ export default function Footer() {
             />
           </Link>
           <p className="mt-4 text-xs sm:text-sm leading-relaxed text-[#8E9794] font-normal">
-            DMPlay is an independent, informative promotional portal connecting players to modern online interactive entertainment, browser multiplayer matchmaking, and community tournaments.
+            DMPlay (<strong className="text-white font-medium">dmplaylogin5.com</strong>) is India&apos;s verified online gaming &amp; colour prediction information portal — covering instant DM Play login app access, 60-second registration, WinGo 30-sec &amp; 1-min chart logic, and 3-minute UPI withdrawals.
           </p>
           <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-[#717A8A]">
             <ShieldCheck className="h-4 w-4 text-[#FF5A3D]" />
@@ -34,9 +34,48 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* 2-Column Clean Grid Layout */}
-        <div className="grid grid-cols-2 gap-6 sm:gap-14 border-t border-[#1C2522] pt-8">
-          {/* Column 1: PLATFORM & LEGAL (4 New Pages) */}
+        {/* 3-Column Clean Crawl-Rich Grid Layout */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10 border-t border-[#1C2522] pt-8">
+          {/* Column 1: PLAYER GUIDES & PORTALS (Eliminates Orphan Pages + Distributes PageRank) */}
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+              DMPlay Guides &amp; Portals
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-xs sm:text-sm">
+              <li>
+                <Link href="/" className="transition-colors hover:text-white">
+                  DMPlay Official Website Home
+                </Link>
+              </li>
+              <li>
+                <Link href="/dm-play-login" className="font-semibold text-[#FF8C67] transition-colors hover:text-white">
+                  DM Play Login &amp; Password Reset
+                </Link>
+              </li>
+              <li>
+                <Link href="/dm-play-register" className="transition-colors hover:text-white">
+                  DM Play Registration &amp; App Setup
+                </Link>
+              </li>
+              <li>
+                <Link href="/wingo-prediction-trick" className="font-semibold text-[#34D399] transition-colors hover:text-white">
+                  WinGo 30s Prediction &amp; Live Logic
+                </Link>
+              </li>
+              <li>
+                <Link href="/dm-play-withdrawal" className="transition-colors hover:text-white">
+                  DM Play 3-Min UPI Withdrawal Proof
+                </Link>
+              </li>
+              <li>
+                <Link href="/dm-play-invitation-code" className="transition-colors hover:text-white">
+                  DM Play Invitation Code (97569840601)
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 2: PLATFORM & LEGAL */}
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-white">
               Platform &amp; Legal
@@ -44,7 +83,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-xs sm:text-sm">
               <li>
                 <Link href="/about" className="transition-colors hover:text-white">
-                  About DM Play Portal
+                  About DMPlay Website
                 </Link>
               </li>
               <li>
@@ -68,10 +107,15 @@ export default function Footer() {
                   Terms &amp; Conditions
                 </Link>
               </li>
+              <li>
+                <Link href="/#app-download" className="transition-colors hover:text-white">
+                  DMPlay App Download Guide
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Column 2: SUPPORT & GATEWAYS */}
+          {/* Column 3: SUPPORT & GATEWAYS */}
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-white">
               Support &amp; Gateways
@@ -95,7 +139,7 @@ export default function Footer() {
                   rel="noopener noreferrer nofollow sponsored"
                   className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
                 >
-                  <span>Account Sign In</span>
+                  <span>dmplay20.com Login Gateway</span>
                   <ExternalLink className="h-3 w-3" />
                 </a>
               </li>
@@ -106,18 +150,18 @@ export default function Footer() {
                   rel="noopener noreferrer nofollow"
                   className="inline-flex items-center gap-1.5 font-semibold text-[#29B6F6] hover:text-white transition-colors"
                 >
-                  <span>Telegram Community</span>
+                  <span>Telegram Community &amp; Signals</span>
                   <ExternalLink className="h-3 w-3" />
                 </a>
               </li>
               <li>
                 <Link href="/#faq" className="transition-colors hover:text-white">
-                  Onboarding FAQ
+                  Onboarding &amp; Login FAQ
                 </Link>
               </li>
               <li>
                 <Link href="/#specs" className="transition-colors hover:text-white">
-                  System Requirements
+                  System &amp; Latency Specs
                 </Link>
               </li>
             </ul>
@@ -134,6 +178,9 @@ export default function Footer() {
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
               <p>&copy; {currentYear} {siteConfig.name}. All rights reserved.</p>
               <span className="hidden sm:inline">&bull;</span>
+              <Link href="/dm-play-login" className="hover:text-white transition-colors">Login</Link>
+              <Link href="/dm-play-register" className="hover:text-white transition-colors">Register</Link>
+              <Link href="/wingo-prediction-trick" className="hover:text-white transition-colors">WinGo Logic</Link>
               <Link href="/about" className="hover:text-white transition-colors">About Us</Link>
               <Link href="/responsible-gaming" className="hover:text-white transition-colors text-[#FF8C67]">18+ Protection</Link>
               <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>

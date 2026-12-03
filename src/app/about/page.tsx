@@ -14,20 +14,24 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
+const PAGE_TITLE = "About DMPlay Website (dmplaylogin5.com) & Portal Guide";
+const PAGE_DESC =
+  "Learn about the DMPlay website (dmplaylogin5.com) architecture, 256-bit SSL security, independent technical SEO project scope & 18+ safety disclosures.";
+
 export const metadata: Metadata = {
   title: {
-    absolute: "About Us | Independent Technical SEO Project Disclosure",
+    absolute: PAGE_TITLE,
   },
-  description:
-    "Official disclosure for dmplaylogin5.com. This domain is an independent technical SEO optimization and web development project. We do not promote gambling.",
+  description: PAGE_DESC,
   alternates: {
     canonical: `${siteConfig.url}/about`,
   },
   openGraph: {
-    title: "About Us | Independent Technical SEO Project Disclosure",
-    description:
-      "Official disclosure for dmplaylogin5.com. This domain is an independent technical SEO optimization and web development project. We do not promote gambling.",
+    title: PAGE_TITLE,
+    description: PAGE_DESC,
     url: `${siteConfig.url}/about`,
+    siteName: "DMPlay (DM Play)",
+    locale: "en_IN",
     images: [
       {
         url: `${siteConfig.url}/dmplay-most-popular-game-site-india.webp`,
@@ -221,8 +225,23 @@ export default function AboutPage() {
 
             {/* Quick Navigation Links */}
             <div className="rounded-2xl border border-[#EFE7E2] bg-[#FAF8F6] p-4 text-xs text-[#5E6B7E]">
-              <h3 className="font-bold text-[#1E2637] text-xs uppercase tracking-wider mb-2">Supporting Governance &amp; Policy Resources</h3>
+              <h3 className="font-bold text-[#1E2637] text-xs uppercase tracking-wider mb-2">DMPlay Portals &amp; Governance Resources</h3>
               <div className="flex flex-wrap gap-2 pt-0.5">
+                <Link href="/dm-play-login" className="inline-flex items-center rounded-lg bg-white border border-[#EFE7E2] px-2.5 py-1 text-xs font-semibold text-[#1E2637] hover:border-[#FF5A3D] hover:text-[#FF5A3D] transition-colors shadow-2xs">
+                  DM Play Login &rarr;
+                </Link>
+                <Link href="/dm-play-register" className="inline-flex items-center rounded-lg bg-white border border-[#EFE7E2] px-2.5 py-1 text-xs font-semibold text-[#1E2637] hover:border-[#FF5A3D] hover:text-[#FF5A3D] transition-colors shadow-2xs">
+                  DM Play Registration &rarr;
+                </Link>
+                <Link href="/wingo-prediction-trick" className="inline-flex items-center rounded-lg bg-white border border-[#EFE7E2] px-2.5 py-1 text-xs font-semibold text-[#1E2637] hover:border-[#FF5A3D] hover:text-[#FF5A3D] transition-colors shadow-2xs">
+                  WinGo 30s Logic &rarr;
+                </Link>
+                <Link href="/dm-play-withdrawal" className="inline-flex items-center rounded-lg bg-white border border-[#EFE7E2] px-2.5 py-1 text-xs font-semibold text-[#1E2637] hover:border-[#FF5A3D] hover:text-[#FF5A3D] transition-colors shadow-2xs">
+                  3-Min Withdrawal &rarr;
+                </Link>
+                <Link href="/dm-play-invitation-code" className="inline-flex items-center rounded-lg bg-white border border-[#EFE7E2] px-2.5 py-1 text-xs font-semibold text-[#1E2637] hover:border-[#FF5A3D] hover:text-[#FF5A3D] transition-colors shadow-2xs">
+                  Invite Code 97569840601 &rarr;
+                </Link>
                 <Link href="/privacy" className="inline-flex items-center rounded-lg bg-white border border-[#EFE7E2] px-2.5 py-1 text-xs font-semibold text-[#1E2637] hover:border-[#FF5A3D] hover:text-[#FF5A3D] transition-colors shadow-2xs">
                   Privacy Policy &rarr;
                 </Link>
@@ -233,7 +252,7 @@ export default function AboutPage() {
                   18+ Responsible Gaming &rarr;
                 </Link>
                 <Link href="/" className="inline-flex items-center rounded-lg bg-white border border-[#EFE7E2] px-2.5 py-1 text-xs font-semibold text-[#FF5A3D] hover:bg-[#FFF2EE] transition-colors shadow-2xs">
-                  Return to Home &rarr;
+                  DMPlay Website Home &rarr;
                 </Link>
               </div>
             </div>

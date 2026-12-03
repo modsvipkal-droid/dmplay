@@ -1,35 +1,37 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { siteConfig, LOGIN_URL, REGISTER_URL, TELEGRAM_URL } from "@/config/site";
+import { siteConfig, REGISTER_URL, TELEGRAM_URL } from "@/config/site";
 import Footer from "@/components/Footer";
+import RelatedGuides from "@/components/RelatedGuides";
 import {
   Gift,
-  ShieldCheck,
   CheckCircle2,
   ChevronRight,
   AlertTriangle,
   HelpCircle,
-  ExternalLink,
   Users,
-  Copy,
   Sparkles,
 } from "lucide-react";
 
+const PAGE_TITLE = "DM Play Invitation Code: 97569840601 (Welcome Bonus 2026)";
+const PAGE_DESC =
+  "Active DM Play invitation code: 97569840601. Enter during DM Play registration to unlock first deposit bonus, VIP rebates & daily Telegram gift codes!";
+
 export const metadata: Metadata = {
   title: {
-    absolute: "DM Play Invitation Code: 97569840601 Bonus & Commission Guide",
+    absolute: PAGE_TITLE,
   },
-  description:
-    "Verified DM Play invitation code 97569840601. Apply during signup for welcome deposit bonuses, claim daily VIP commission rebates, and fix invalid code errors fast",
+  description: PAGE_DESC,
   alternates: {
     canonical: `${siteConfig.url}/dm-play-invitation-code`,
   },
   openGraph: {
-    title: "DM Play Invitation Code: 97569840601 Bonus & Commission Guide",
-    description:
-      "Verified DM Play invitation code 97569840601. Apply during signup for welcome deposit bonuses, claim daily VIP commission rebates, and fix invalid code errors fast",
+    title: PAGE_TITLE,
+    description: PAGE_DESC,
     url: `${siteConfig.url}/dm-play-invitation-code`,
+    siteName: "DMPlay (DM Play)",
+    locale: "en_IN",
     type: "article",
     images: [
       {
@@ -42,45 +44,44 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "DM Play Invitation Code: 97569840601 Bonus & Commission Guide",
-    description:
-      "Verified DM Play invitation code 97569840601. Apply during signup for welcome deposit bonuses, claim daily VIP commission rebates, and fix invalid code errors fast",
+    title: PAGE_TITLE,
+    description: PAGE_DESC,
     images: [`${siteConfig.url}/dmplay-most-popular-game-site-india.webp`],
   },
 };
 
 const faqs = [
   {
-    q: "DM Play ka verified invitation code kya hai?",
-    a: "DM Play ka verified active invitation code 97569840601 hai. Is code ko registration form par enter karne se aapka profile welcome deposit bonuses aur VIP commission privileges ke liye unlock hota hai.",
+    q: "DM Play ka verified active invitation code kya hai?",
+    a: "DM Play ka verified active invitation code 97569840601 hai. Isse DM Play registration form par enter karne se welcome deposit bonus, daily check-in perks aur VIP commission tiers unlock hote hain.",
   },
   {
-    q: "Kya bina invitation code ke DM Play par register ho sakta hai?",
-    a: "Platform registration policy ke anusaar ek valid promoter invitation code zaroori hota hai taaki anti-bot security aur player referral tracking properly assign ho sake.",
+    q: "Kya bina invitation code ke DMPlay par register ho sakta hai?",
+    a: "Registration form par valid promoter invite code bind karna zaroori hota hai taaki aapka account verified reward pool aur fast customer care queue se jud sake.",
   },
   {
-    q: "Invitation code se kitna bonus milta hai?",
-    a: "Code 97569840601 use karne par first deposit bonus match, daily streak check-in rewards aur up to ₹2,000,000 tak ki multi-level referral commissions earn karne ka chance milta hai.",
+    q: "DM Play gift code today aur invitation code me kya fark hai?",
+    a: "Invitation code (97569840601) sirf naya account banate waqt lagta hai, jabki DM Play gift code today active members ke liye daily Telegram drops hote hain jinhein Activity Center > Gift Code me redeem kiya jaata hai.",
   },
   {
-    q: "Agar registration ke time code nahi daala toh baad me add ho sakta hai kya?",
-    a: "Nahi, invitation code sirf registration karte waqt hi bind kiya ja sakta hai. Ek baar account create hone ke baad referral tree permanently lock ho jaati hai.",
+    q: "Invitation code 97569840601 se kitna referral commission milta hai?",
+    a: "Account banne ke baad aap apna khud ka referral link share karke Tier-1 par 0.6%–0.8% daily turnover rebate aur ₹2,000,000 tak ke cumulative milestone rewards earn kar sakte hain.",
   },
   {
-    q: "'Invalid Invitation Code' error aaye toh kya karein?",
-    a: "Check karein ki code me koi typo ya space na ho. Active code 97569840601 copy karke paste karein ya hamare direct registration link se pre-filled page open karein.",
+    q: "Agar signup ke waqt code nahi daala toh baad me add ho sakta hai kya?",
+    a: "Nahi, referral tree registration submit hote hi permanently lock ho jaati hai. Hamesha pre-filled registration link use karein.",
   },
   {
-    q: "Invitation code aur Gift code me kya antar hai?",
-    a: "Invitation code new registration ke time use hota hai, jabki Gift code active players ke liye daily promotions me diya jaata hai jisko 'Activity Center' me redeem kiya jaata hai.",
+    q: "'Invalid Invitation Code' error kaise fix karein?",
+    a: "Confirm karein ki code 97569840601 ke aage ya peeche koi blank space na ho, ya seedha hamare Apply Code & Register button par click karein.",
   },
   {
-    q: "Apna khud ka invitation code kahan se dekhein?",
-    a: "Login karne ke baad dashboard par 'Promotion' ya 'Invite' section me jayein. Wahan aapko aapka unique invite code aur personal shareable referral link mil jaayega.",
+    q: "Daily referral commission wallet me kab credit hoti hai?",
+    a: "Subordinate team turnover ki commission har roz raat 01:00 AM IST par automatically aapke promotion wallet me credit ho jaati hai.",
   },
   {
-    q: "Referral commission kitne time me wallet me aati hai?",
-    a: "Aapke invited members ke gameplay turnover par daily commission automatically calculate hokar har subah 01:00 AM IST tak aapke promotion wallet me credit kar di jaati hai.",
+    q: "Bonus balance ko bank ya UPI me withdraw kaise karein?",
+    a: "1x standard turnover complete hone ke baad aap ₹110 se upar kisi bhi amount ko 3–5 minute me UPI ya bank account me withdraw kar sakte hain.",
   },
 ];
 
@@ -89,24 +90,38 @@ export default function DmPlayInvitationCodePage() {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebPage",
+        "@id": `${siteConfig.url}/dm-play-invitation-code#webpage`,
+        url: `${siteConfig.url}/dm-play-invitation-code`,
+        name: PAGE_TITLE,
+        description: PAGE_DESC,
+        isPartOf: { "@id": `${siteConfig.url}/#website` },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${siteConfig.url}/dmplay-most-popular-game-site-india.webp`,
+        },
+        datePublished: siteConfig.publishedDate,
+        dateModified: siteConfig.lastUpdated,
+        inLanguage: "en-IN",
+      },
+      {
         "@type": "Article",
         "@id": `${siteConfig.url}/dm-play-invitation-code#article`,
-        isPartOf: {
-          "@type": "WebPage",
-          "@id": `${siteConfig.url}/dm-play-invitation-code`,
-        },
-        headline: "DM Play Invitation Code: 97569840601 Bonus & Referral Rewards Guide",
-        description:
-          "Verified DM Play invitation code 97569840601. Apply during signup for welcome deposit bonuses, claim daily VIP commission rebates, and fix invalid code errors fast",
+        isPartOf: { "@id": `${siteConfig.url}/dm-play-invitation-code#webpage` },
+        headline:
+          "DM Play Invitation Code: 97569840601 Welcome Bonus, Gift Codes & VIP Rebates",
+        description: PAGE_DESC,
+        image: `${siteConfig.url}/dmplay-most-popular-game-site-india.webp`,
         inLanguage: "en-IN",
-        mainEntityOfPage: `${siteConfig.url}/dm-play-invitation-code`,
-        datePublished: "2026-01-15T00:00:00Z",
-        dateModified: "2026-11-20T00:00:00Z",
-        publisher: {
+        mainEntityOfPage: `${siteConfig.url}/dm-play-invitation-code#webpage`,
+        datePublished: siteConfig.publishedDate,
+        dateModified: siteConfig.lastUpdated,
+        author: {
           "@type": "Organization",
-          name: "DM Play",
+          name: siteConfig.name,
           url: siteConfig.url,
         },
+        publisher: { "@id": `${siteConfig.url}/#organization` },
       },
       {
         "@type": "BreadcrumbList",
@@ -115,7 +130,7 @@ export default function DmPlayInvitationCodePage() {
           {
             "@type": "ListItem",
             position: 1,
-            name: "Home",
+            name: "DMPlay Website",
             item: siteConfig.url,
           },
           {
@@ -143,7 +158,6 @@ export default function DmPlayInvitationCodePage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FFF7F4] text-[#1E2637]">
-      {/* JSON-LD Schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -155,7 +169,7 @@ export default function DmPlayInvitationCodePage() {
           <Link href="/" className="flex items-center shrink-0 transition-opacity hover:opacity-90">
             <Image
               src="/dmplay.webp"
-              alt="DMPlay Logo"
+              alt="DMPlay Official Website Logo"
               width={152}
               height={56}
               style={{ width: "140px", height: "auto" }}
@@ -163,12 +177,19 @@ export default function DmPlayInvitationCodePage() {
               priority
             />
           </Link>
+          <nav aria-label="Quick Guides" className="hidden md:flex items-center gap-4 text-xs font-semibold text-[#5A6578]">
+            <Link href="/" className="hover:text-[#FF5A3D] transition-colors">Home</Link>
+            <Link href="/dm-play-login" className="hover:text-[#FF5A3D] transition-colors">DM Play Login</Link>
+            <Link href="/dm-play-register" className="hover:text-[#FF5A3D] transition-colors">Registration</Link>
+            <Link href="/wingo-prediction-trick" className="hover:text-[#FF5A3D] transition-colors">WinGo 30s Logic</Link>
+            <Link href="/dm-play-withdrawal" className="hover:text-[#FF5A3D] transition-colors">3-Min Withdrawal</Link>
+          </nav>
           <div className="flex items-center gap-2.5">
             <Link
               href="/dm-play-register"
               className="text-xs sm:text-sm font-semibold text-[#5A6578] hover:text-[#FF5A3D] transition-colors px-2 py-1"
             >
-              Sign Up &rarr;
+              Sign Up
             </Link>
             <a
               href={REGISTER_URL}
@@ -182,34 +203,31 @@ export default function DmPlayInvitationCodePage() {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="flex-1 py-10 sm:py-14">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumbs */}
           <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-[#717A8A]">
             <Link href="/" className="hover:text-[#FF5A3D] transition-colors">
-              Home
+              DMPlay Website
             </Link>
             <ChevronRight className="h-3 w-3" />
             <span className="font-semibold text-[#1E2637]">DM Play Invitation Code</span>
           </nav>
 
-          {/* H1 Heading */}
           <div className="border-b border-[#F0E5E0] pb-6">
             <div className="inline-flex items-center gap-1.5 rounded-full border border-[#FFE7DF] bg-[#FFF2EE] px-3 py-1 text-xs font-bold text-[#FF5A3D] mb-3">
               <Gift className="h-3.5 w-3.5" />
-              Verified Invitation Referral Portal
+              Verified Active Referral &amp; Gift Code Hub
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#1E2637]">
-              DM Play Invitation Code: 97569840601 Bonus &amp; Referral Rewards Guide
+              DM Play Invitation Code: 97569840601 Welcome Bonus &amp; Gift Code Guide
             </h1>
           </div>
 
-          {/* Quick Answer Code Box */}
+          {/* Code Box */}
           <div className="mt-8 rounded-3xl border-2 border-[#FF5A3D]/30 bg-gradient-to-br from-[#FFF5F3] via-white to-[#FFF0EC] p-6 sm:p-8 shadow-sm text-center sm:text-left">
             <h2 className="text-lg sm:text-xl font-bold text-[#1E2637] flex items-center justify-center sm:justify-start gap-2 mb-2">
               <Sparkles className="h-5 w-5 text-[#FF5A3D]" />
-              Active Verified Invitation Code:
+              Official Active DM Play Invitation Code (2026):
             </h2>
             <div className="my-4 flex flex-col sm:flex-row items-center gap-3">
               <div className="rounded-2xl border-2 border-dashed border-[#FF5A3D] bg-white px-6 py-3 font-mono text-2xl sm:text-3xl font-black tracking-widest text-[#FF5A3D] shadow-inner">
@@ -225,208 +243,148 @@ export default function DmPlayInvitationCodePage() {
               </a>
             </div>
             <p className="text-xs sm:text-sm text-[#5A6578]">
-              Pre-applied verified invitation code ensures account access to welcome deposit matches, VIP rebates, and fast-track withdrawal priority.
+              Pre-filled on the official <code className="font-mono text-xs">dmplay20.com/#/register</code> form — unlocks welcome deposit perks, daily Telegram gift codes, and priority 3-minute UPI payouts.
             </p>
           </div>
 
-          {/* Introduction */}
           <div className="mt-8 text-base text-[#5A6578] leading-relaxed">
             <p>
-              When creating an account on DM Play, applying an authentic <strong className="text-[#1E2637]">dm play invitation code</strong> is the most critical step. Players searching for <strong className="text-[#1E2637]">dmplay invitation code</strong>, <strong className="text-[#1E2637]">dm play invite code</strong>, or <strong className="text-[#1E2637]">dm play referral code</strong> want to guarantee they receive maximum promotional benefits without being locked behind unverified affiliate traps. This guide details how to verify active code <code className="font-mono text-xs font-bold text-[#FF5A3D]">97569840601</code>, understand commission tiers, and resolve code errors. Existing players can proceed directly to <Link href="/dm-play-login" className="text-[#FF5A3D] underline font-semibold">/dm-play-login</Link>.
+              Applying a verified <strong className="text-[#1E2637]">dm play invitation code</strong> during{" "}
+              <Link href="/dm-play-register" className="text-[#FF5A3D] underline font-semibold">
+                DM Play registration
+              </Link>{" "}
+              connects your new player profile to introductory deposit matches, daily <strong className="text-[#1E2637]">dm play gift code</strong> &amp; <strong className="text-[#1E2637]">wingo gift code today</strong> drops, and 3-tier referral rebates. Already registered? Sign in via our{" "}
+              <Link href="/dm-play-login" className="text-[#FF5A3D] underline font-semibold">
+                DM Play Login portal
+              </Link>
+              .
             </p>
           </div>
 
-          {/* Sections Stack */}
-          <div className="mt-12 space-y-12">
-            {/* How to Apply the Code */}
+          <div className="mt-12 space-y-10">
             <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
               <h2 className="text-2xl font-bold text-[#1E2637] mb-4">
-                How to apply DM Play invitation code in 3 steps
+                How to apply DM Play invitation code 97569840601 in 3 steps
               </h2>
-              <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-6">
-                Binding your account to code 97569840601 is simple during the sign-up flow:
-              </p>
-
               <div className="space-y-4 text-sm sm:text-base text-[#4A5568]">
                 <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FFF9F7] border border-[#F2E8E4]">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FF5A3D] text-xs font-bold text-white">1</span>
-                  <p><strong className="text-[#1E2637]">Open Signup Gateway:</strong> Head to our <Link href="/dm-play-register" className="text-[#FF5A3D] underline">/dm-play-register</Link> screen to load the official phone registration interface.</p>
+                  <p><strong className="text-[#1E2637]">Open Official Registration:</strong> Click the Apply Code button above or visit our <Link href="/dm-play-register" className="text-[#FF5A3D] font-semibold underline">DM Play Registration Guide</Link>.</p>
                 </div>
                 <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FFF9F7] border border-[#F2E8E4]">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FF5A3D] text-xs font-bold text-white">2</span>
-                  <p><strong className="text-[#1E2637]">Locate the &quot;Invite Code&quot; Field:</strong> The fourth field on the registration form displays the referral slot. Verify that <code className="font-mono text-xs font-bold text-[#FF5A3D]">97569840601</code> is typed accurately.</p>
+                  <p><strong className="text-[#1E2637]">Confirm the Invite Code Box:</strong> Check that the fourth input slot shows <code className="font-mono text-xs font-bold text-[#FF5A3D]">97569840601</code> with no extra spaces.</p>
                 </div>
                 <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FFF9F7] border border-[#F2E8E4]">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FF5A3D] text-xs font-bold text-white">3</span>
-                  <p><strong className="text-[#1E2637]">Submit &amp; Unlock Rewards:</strong> Tap &quot;Register&quot;. Your profile is instantly flagged with promotional permissions, unlocking welcome rebates and daily streak bonuses.</p>
+                  <p><strong className="text-[#1E2637]">Register &amp; Claim Rewards:</strong> Submit your mobile number and password, then open <strong>Activity Center</strong> to claim welcome perks and redeem daily gift codes.</p>
                 </div>
               </div>
             </section>
 
-            {/* Member Benefits & Rebates Breakdown */}
+            {/* Benefits */}
             <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
               <h2 className="text-2xl font-bold text-[#1E2637] mb-4">
-                Invitation code benefits: What you receive
+                What invitation code 97569840601 unlocks
               </h2>
-              <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-6">
-                Registering under verified invitation code 97569840601 unlocks these platform privileges:
-              </p>
-
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-2xl bg-[#FFFDFC] border border-[#F0E5E0]">
                   <h3 className="font-bold text-[#1E2637] text-sm mb-1 flex items-center gap-1.5">
                     <Gift className="h-4 w-4 text-[#FF5A3D]" />
-                    Welcome Deposit Rebate
+                    First Deposit Bonus Match
                   </h3>
                   <p className="text-xs text-[#5A6578] leading-relaxed">
-                    Tiered introductory recharge bonus on your initial wallet deposit starting from ₹100.
+                    Tiered welcome recharge bonus starting from ₹100 initial UPI-QR deposit.
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-[#FFFDFC] border border-[#F0E5E0]">
                   <h3 className="font-bold text-[#1E2637] text-sm mb-1 flex items-center gap-1.5">
                     <CheckCircle2 className="h-4 w-4 text-[#18B660]" />
-                    Priority Withdrawal Queue
+                    Fast-Track UPI Clearing
                   </h3>
                   <p className="text-xs text-[#5A6578] leading-relaxed">
-                    Accounts tagged with verified promoter trees receive 3–5 minute automated clearing on <Link href="/dm-play-withdrawal" className="text-[#FF5A3D] underline">/dm-play-withdrawal</Link>.
+                    Verified accounts enjoy automated 3–5 minute payouts (see{" "}
+                    <Link href="/dm-play-withdrawal" className="text-[#FF5A3D] font-semibold underline">
+                      DM Play Withdrawal Proof
+                    </Link>
+                    ).
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-[#FFFDFC] border border-[#F0E5E0]">
                   <h3 className="font-bold text-[#1E2637] text-sm mb-1 flex items-center gap-1.5">
                     <Users className="h-4 w-4 text-[#54B0FD]" />
-                    Subordinate Team Commission
+                    3-Level Team Commissions
                   </h3>
                   <p className="text-xs text-[#5A6578] leading-relaxed">
-                    Generate your own invitation code and earn multi-tier commissions up to ₹2,000,000 as your team plays.
+                    Earn automatic 01:00 AM IST rebates across Tier 1, Tier 2, and Tier 3 referrals up to ₹2,000,000 milestones.
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-[#FFFDFC] border border-[#F0E5E0]">
                   <h3 className="font-bold text-[#1E2637] text-sm mb-1 flex items-center gap-1.5">
                     <Sparkles className="h-4 w-4 text-[#B659FE]" />
-                    Daily Telegram Gift Codes
+                    Daily WinGo Gift Code Drops
                   </h3>
                   <p className="text-xs text-[#5A6578] leading-relaxed">
-                    Access exclusive daily gift drops released in the <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer nofollow" className="text-[#54B0FD] underline font-semibold">Official Telegram Channel</a>.
+                    Redeem fresh gift envelopes shared in the{" "}
+                    <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer nofollow" className="text-[#54B0FD] underline font-semibold">
+                      Official Telegram Channel
+                    </a>
+                    .
                   </p>
                 </div>
               </div>
             </section>
 
-            {/* Commission & Referral Reward Tiers Table */}
+            {/* Commission Table */}
             <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
               <h2 className="text-2xl font-bold text-[#1E2637] mb-4">
-                DM Play referral &amp; commission tier structure
+                DMPlay referral &amp; commission tier structure
               </h2>
-              <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-6">
-                Active promoters earn automated commissions across multiple subordinate tiers based on daily turnover:
-              </p>
-
               <div className="overflow-x-auto rounded-2xl border border-[#F0E5E0]">
                 <table className="w-full text-left text-xs sm:text-sm border-collapse">
                   <thead>
                     <tr className="bg-[#FFF4F0] border-b border-[#F0E5E0] font-bold text-[#1E2637]">
-                      <th className="p-3.5">Referral Tier Level</th>
-                      <th className="p-3.5">Turnover Commission Rebate</th>
+                      <th className="p-3.5">Referral Tier</th>
+                      <th className="p-3.5">Turnover Rebate</th>
                       <th className="p-3.5">Bonus Type</th>
-                      <th className="p-3.5">Settlement Frequency</th>
+                      <th className="p-3.5">Settlement Time</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#F2E8E4] text-[#5A6578]">
                     <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#1E2637]">Tier 1 (Direct Friends)</td>
-                      <td className="p-3.5 text-[#18B660] font-semibold">0.6% – 0.8% Total Turnover</td>
-                      <td className="p-3.5">Direct Referral Share</td>
-                      <td className="p-3.5">Daily 01:00 AM IST Auto-Credit</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">Tier 1 (Direct)</td>
+                      <td className="p-3.5 text-[#18B660] font-semibold">0.6% – 0.8% Turnover</td>
+                      <td className="p-3.5">Direct Referral Rebate</td>
+                      <td className="p-3.5">Daily 01:00 AM IST</td>
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#1E2637]">Tier 2 (Secondary Friends)</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">Tier 2 (Subordinate)</td>
                       <td className="p-3.5 text-[#18B660] font-semibold">0.18% – 0.25% Turnover</td>
-                      <td className="p-3.5">Subordinate Team Share</td>
-                      <td className="p-3.5">Daily 01:00 AM IST Auto-Credit</td>
+                      <td className="p-3.5">2nd-Level Team Share</td>
+                      <td className="p-3.5">Daily 01:00 AM IST</td>
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#1E2637]">Tier 3 (Extended Network)</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">Tier 3 (Network)</td>
                       <td className="p-3.5 text-[#18B660] font-semibold">0.05% – 0.08% Turnover</td>
-                      <td className="p-3.5">Network Depth Bonus</td>
-                      <td className="p-3.5">Daily 01:00 AM IST Auto-Credit</td>
+                      <td className="p-3.5">Extended Network Share</td>
+                      <td className="p-3.5">Daily 01:00 AM IST</td>
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#1E2637]">Milestone Agent Bonus</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">Agent Milestones</td>
                       <td className="p-3.5 text-[#FF5A3D] font-bold">₹500 up to ₹2,000,000</td>
-                      <td className="p-3.5">Cumulative Promotion Prize</td>
-                      <td className="p-3.5">Instant Claim in Activity Center</td>
+                      <td className="p-3.5">Active Member Tiers</td>
+                      <td className="p-3.5">Instant Claim</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
             </section>
 
-            {/* 6 Code Troubleshooting Problems and Fixes */}
-            <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
-              <h2 className="text-2xl font-bold text-[#1E2637] mb-4">
-                6 invitation code problems and their exact fixes
-              </h2>
-              <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-6">
-                Resolve code application hurdles with these tested technical steps:
-              </p>
-
-              <div className="overflow-x-auto rounded-2xl border border-[#F0E5E0]">
-                <table className="w-full text-left text-xs sm:text-sm border-collapse">
-                  <thead>
-                    <tr className="bg-[#FFF4F0] border-b border-[#F0E5E0] font-bold text-[#1E2637]">
-                      <th className="p-3.5">#</th>
-                      <th className="p-3.5">Code Error Message</th>
-                      <th className="p-3.5">Root Cause</th>
-                      <th className="p-3.5">Immediate Action / Exact Fix</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#F2E8E4] text-[#5A6578]">
-                    <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold">1</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;Invitation Code Does Not Exist&quot;</td>
-                      <td className="p-3.5">Typo in numerical digits or trailing whitespace</td>
-                      <td className="p-3.5">Delete field completely and re-enter <code className="font-mono text-xs">97569840601</code> carefully.</td>
-                    </tr>
-                    <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold">2</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;Promoter Tree Already Bound&quot;</td>
-                      <td className="p-3.5">Attempting to add invite code to existing account</td>
-                      <td className="p-3.5">Codes are fixed upon registration. Existing users cannot modify parent promoters.</td>
-                    </tr>
-                    <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold">3</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;Welcome Bonus Not Reflected&quot;</td>
-                      <td className="p-3.5">Not manually claimed in the Activity Center</td>
-                      <td className="p-3.5">Go to Account &gt; Activity &gt; Welcome Bonus and tap &quot;Claim&quot; to credit wallet.</td>
-                    </tr>
-                    <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold">4</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;Gift Code Expired / Used&quot;</td>
-                      <td className="p-3.5">Limited quota reached on daily Telegram gift drop</td>
-                      <td className="p-3.5">Turn on notifications on the Official Telegram Desk to claim time-sensitive drops.</td>
-                    </tr>
-                    <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold">5</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;Turnover Required for Commission&quot;</td>
-                      <td className="p-3.5">Invited members have not placed prediction bets</td>
-                      <td className="p-3.5">Commission accrues only on valid game turnover; guide members via <Link href="/wingo-prediction-trick" className="text-[#FF5A3D] underline">/wingo-prediction-trick</Link>.</td>
-                    </tr>
-                    <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold">6</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;Referral Link Leads to 404&quot;</td>
-                      <td className="p-3.5">Using old domain alias that was updated by ISP</td>
-                      <td className="p-3.5">Always share canonical links formatted through <code className="font-mono text-xs">dmplaylogin5.com</code>.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </section>
-
-            {/* FAQ Section */}
+            {/* FAQ */}
             <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
               <h2 className="text-2xl font-bold text-[#1E2637] mb-6 flex items-center gap-2">
                 <HelpCircle className="h-6 w-6 text-[#FF5A3D]" />
-                FAQ
+                DM Play Invitation Code &amp; Gift Code FAQs
               </h2>
               <div className="space-y-4">
                 {faqs.map((f, i) => (
@@ -438,6 +396,9 @@ export default function DmPlayInvitationCodePage() {
               </div>
             </section>
 
+            {/* Related Guides Hub */}
+            <RelatedGuides currentPath="/dm-play-invitation-code" />
+
             {/* Disclaimer */}
             <section className="rounded-3xl border-2 border-[#FB5B5B]/30 bg-[#FFF5F3] p-6 sm:p-8 shadow-sm">
               <h2 className="text-xl sm:text-2xl font-bold text-[#1E2637] mb-3 flex items-center gap-2">
@@ -445,14 +406,13 @@ export default function DmPlayInvitationCodePage() {
                 Disclaimer
               </h2>
               <p className="text-xs sm:text-sm text-[#4A5568] leading-relaxed">
-                <strong className="text-[#1E2637]">18+ Player Advisory &amp; Statutory Notice:</strong> This portal is strictly intended for individuals aged 18 years and older residing in jurisdictions where online digital gaming is permitted by regional laws. Colour trading and online prediction games involve financial probability and risk of monetary loss. Only participate with discretionary entertainment funds that do not impact living expenses. The webmasters and technical operators of this site act solely as independent search optimization contractors and do not operate gaming platforms, accept wagers, or intermediate transactions. Users assume sole responsibility for compliance with all local laws.
+                <strong className="text-[#1E2637]">18+ Player Advisory &amp; Statutory Notice:</strong> Strictly for adults aged 18+ in permitted jurisdictions. Online prediction games involve financial risk. Play responsibly with discretionary entertainment funds only. Maintained by an independent technical SEO contractor.
               </p>
             </section>
           </div>
         </div>
       </main>
 
-      {/* Main Screen Unified 2-Column Footer */}
       <Footer />
     </div>
   );

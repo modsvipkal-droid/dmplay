@@ -3,33 +3,34 @@ import Link from "next/link";
 import Image from "next/image";
 import { siteConfig, LOGIN_URL, TELEGRAM_URL } from "@/config/site";
 import Footer from "@/components/Footer";
+import RelatedGuides from "@/components/RelatedGuides";
 import {
   Wallet,
-  ShieldCheck,
   CheckCircle2,
   ChevronRight,
   AlertTriangle,
   HelpCircle,
-  ExternalLink,
   Clock,
-  Banknote,
-  Sparkles,
 } from "lucide-react";
+
+const PAGE_TITLE = "DM Play Withdrawal: 3-Min UPI Payout Proof & Pending Fix";
+const PAGE_DESC =
+  "DM Play withdrawal in 3–5 minutes via UPI & Bank Card (₹110 min, 0% fee). Check live ₹5,000 payout proof & fix pending withdrawal problems instantly!";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "DM Play Withdrawal: 3 Min Instant Payout & Proof Guide",
+    absolute: PAGE_TITLE,
   },
-  description:
-    "Direct DM Play withdrawal portal. Complete your 3-5 minute UPI & bank card payout from ₹110 minimum, check real ₹5,000 proof, and fix pending delays fast",
+  description: PAGE_DESC,
   alternates: {
     canonical: `${siteConfig.url}/dm-play-withdrawal`,
   },
   openGraph: {
-    title: "DM Play Withdrawal: 3 Min Instant Payout & Proof Guide",
-    description:
-      "Direct DM Play withdrawal portal. Complete your 3-5 minute UPI & bank card payout from ₹110 minimum, check real ₹5,000 proof, and fix pending delays fast",
+    title: PAGE_TITLE,
+    description: PAGE_DESC,
     url: `${siteConfig.url}/dm-play-withdrawal`,
+    siteName: "DMPlay (DM Play)",
+    locale: "en_IN",
     type: "article",
     images: [
       {
@@ -42,9 +43,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "DM Play Withdrawal: 3 Min Instant Payout & Proof Guide",
-    description:
-      "Direct DM Play withdrawal portal. Complete your 3-5 minute UPI & bank card payout from ₹110 minimum, check real ₹5,000 proof, and fix pending delays fast",
+    title: PAGE_TITLE,
+    description: PAGE_DESC,
     images: [`${siteConfig.url}/dmplay-most-popular-game-site-india.webp`],
   },
 };
@@ -52,35 +52,35 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "DM Play me minimum aur maximum withdrawal limit kitni hai?",
-    a: "DM Play par minimum withdrawal limit ₹110 hai aur maximum per transaction limit ₹20,000 se ₹50,000 tak hoti hai. VIP tier badhne par daily limits automatically increase ho jaati hain.",
+    a: "DM Play par minimum withdrawal limit ₹110 hai aur standard per-transaction limit ₹20,000 se ₹50,000 tak hoti hai. VIP tier badhne par daily withdrawal frequency aur cap automatically badh jaate hain.",
   },
   {
     q: "Withdrawal request submit karne ke baad kitne time me paisa aata hai?",
-    a: "Automated payment gateway se normal processing time 3 se 5 minute hota hai. Agar bank IMPS channel me congestion ho toh maximum 15 se 30 minute lag sakte hain.",
+    a: "Automated IMPS aur UPI gateway se normal settlement 3 se 5 minute me complete hota hai. Agar bank server congestion ho toh 15–30 minute lag sakte hain.",
   },
   {
-    q: "Kya withdrawal par koi platform fee ya tax deduct hota hai?",
-    a: "Nahi, DM Play 0% platform fee policy follow karta hai. Aapka pura withdrawal amount bina kisi hidden deduction ke aapke bank account ya UPI ID me transfer hota hai.",
+    q: "Kya DM Play withdrawal par koi platform fee deduct hoti hai?",
+    a: "Nahi, DMPlay 0% platform handling fee follow karta hai. Aapka pura requested amount bina kisi deduction ke aapke linked bank account ya UPI ID me credit hota hai.",
   },
   {
-    q: "Withdrawal status pending dikha raha hai, kya karein?",
-    a: "Agar status 10 minute se zyada pending rahe, toh confirm karein ki bank IFSC aur account details accurate hain. Public bank server maintenance timing me system auto-retry karta hai.",
+    q: "DM Play withdrawal problem (Pending status) ko turant kaise fix karein?",
+    a: "Confirm karein ki aapka bank IFSC code, account number aur beneficiary name passbook se exact match karta hai, aur 1x turnover pura hai. 30 minute se upar pending hone par Order ID ke sath 24/7 customer care ya Telegram desk par sampark karein.",
   },
   {
     q: "Kya bina recharge kiye withdrawal lagaya ja sakta hai?",
-    a: "Withdrawal lagane ke liye account security policy ke anusaar minimum deposit aur required game turnover complete hona zaroori hota hai taaki anti-money laundering verification satisfy ho sake.",
+    a: "Anti-money laundering aur account verification rules ke tahat withdrawal se pehle minimum recharge aur standard game turnover complete hona zaroori hai.",
   },
   {
     q: "Ek din me kitni baar withdrawal laga sakte hain?",
-    a: "Standard player tier par aap daily 3 se 5 successful withdrawals submit kar sakte hain. High VIP level players ke liye higher daily frequency available hoti hai.",
+    a: "Standard players rozana 3 se 5 withdrawals submit kar sakte hain, jabki higher VIP levels ko extra daily payout slots milte hain.",
   },
   {
-    q: "UPI ID galat enter ho gayi ho toh cancel kaise karein?",
-    a: "Agar withdrawal abhi 'Pending Review' state me hai, toh turant DM Play customer care ya official Telegram desk par message karke transaction hold karwayein aur updated UPI link karein.",
+    q: "Galat IFSC ya UPI ID bind ho gayi ho toh kaise update karein?",
+    a: "Wallet > Bank Card / UPI settings me jakar purani entry update karein, ya agar payout Pending Review me hai toh turant DMPlay customer care live chat par inform karein.",
   },
   {
-    q: "Paisa wallet se kat gaya par bank me nahi aaya, kya karein?",
-    a: "Apne withdrawal records se Order Number (jaise WD2026...) copy karein aur apne bank account statement ke sath customer support live chat par share karein. Bank UTR track karke 30 minute me resolve kiya jaata hai.",
+    q: "Wallet se balance kat gaya par bank statement me nahi dikha, kya karein?",
+    a: "Withdrawal History se apna Order ID (jaise WD2026...) copy karein aur support chat par share karein. Bank UTR reference check karke turant status confirm kar diya jaata hai.",
   },
 ];
 
@@ -89,24 +89,38 @@ export default function DmPlayWithdrawalPage() {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebPage",
+        "@id": `${siteConfig.url}/dm-play-withdrawal#webpage`,
+        url: `${siteConfig.url}/dm-play-withdrawal`,
+        name: PAGE_TITLE,
+        description: PAGE_DESC,
+        isPartOf: { "@id": `${siteConfig.url}/#website` },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${siteConfig.url}/step6-proof.webp`,
+        },
+        datePublished: siteConfig.publishedDate,
+        dateModified: siteConfig.lastUpdated,
+        inLanguage: "en-IN",
+      },
+      {
         "@type": "Article",
         "@id": `${siteConfig.url}/dm-play-withdrawal#article`,
-        isPartOf: {
-          "@type": "WebPage",
-          "@id": `${siteConfig.url}/dm-play-withdrawal`,
-        },
-        headline: "DM Play Withdrawal: Fast UPI Payouts & Proof Settlement Guide",
-        description:
-          "Direct DM Play withdrawal portal. Complete your 3-5 minute UPI & bank card payout from ₹110 minimum, check real ₹5,000 proof, and fix pending delays fast",
+        isPartOf: { "@id": `${siteConfig.url}/dm-play-withdrawal#webpage` },
+        headline:
+          "DM Play Withdrawal: 3-Minute UPI & Bank Cashout Proof & Troubleshooting",
+        description: PAGE_DESC,
+        image: `${siteConfig.url}/dmplay-most-popular-game-site-india.webp`,
         inLanguage: "en-IN",
-        mainEntityOfPage: `${siteConfig.url}/dm-play-withdrawal`,
-        datePublished: "2026-01-15T00:00:00Z",
-        dateModified: "2026-11-20T00:00:00Z",
-        publisher: {
+        mainEntityOfPage: `${siteConfig.url}/dm-play-withdrawal#webpage`,
+        datePublished: siteConfig.publishedDate,
+        dateModified: siteConfig.lastUpdated,
+        author: {
           "@type": "Organization",
-          name: "DM Play",
+          name: siteConfig.name,
           url: siteConfig.url,
         },
+        publisher: { "@id": `${siteConfig.url}/#organization` },
       },
       {
         "@type": "BreadcrumbList",
@@ -115,7 +129,7 @@ export default function DmPlayWithdrawalPage() {
           {
             "@type": "ListItem",
             position: 1,
-            name: "Home",
+            name: "DMPlay Website",
             item: siteConfig.url,
           },
           {
@@ -143,7 +157,6 @@ export default function DmPlayWithdrawalPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FFF7F4] text-[#1E2637]">
-      {/* JSON-LD Schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -155,7 +168,7 @@ export default function DmPlayWithdrawalPage() {
           <Link href="/" className="flex items-center shrink-0 transition-opacity hover:opacity-90">
             <Image
               src="/dmplay.webp"
-              alt="DMPlay Logo"
+              alt="DMPlay Official Website Logo"
               width={152}
               height={56}
               style={{ width: "140px", height: "auto" }}
@@ -163,12 +176,19 @@ export default function DmPlayWithdrawalPage() {
               priority
             />
           </Link>
+          <nav aria-label="Quick Guides" className="hidden md:flex items-center gap-4 text-xs font-semibold text-[#5A6578]">
+            <Link href="/" className="hover:text-[#FF5A3D] transition-colors">Home</Link>
+            <Link href="/dm-play-login" className="hover:text-[#FF5A3D] transition-colors">DM Play Login</Link>
+            <Link href="/dm-play-register" className="hover:text-[#FF5A3D] transition-colors">Registration</Link>
+            <Link href="/wingo-prediction-trick" className="hover:text-[#FF5A3D] transition-colors">WinGo 30s Logic</Link>
+            <Link href="/dm-play-invitation-code" className="hover:text-[#FF5A3D] transition-colors">Invite Code</Link>
+          </nav>
           <div className="flex items-center gap-2.5">
             <Link
               href="/dm-play-login"
               className="text-xs sm:text-sm font-semibold text-[#5A6578] hover:text-[#FF5A3D] transition-colors px-2 py-1"
             >
-              &larr; Login
+              Login
             </Link>
             <a
               href={LOGIN_URL}
@@ -176,45 +196,47 @@ export default function DmPlayWithdrawalPage() {
               rel="noopener noreferrer nofollow sponsored"
               className="flex items-center justify-center rounded-full bg-gradient-to-r from-[#FF8C67] to-[#FF5A3D] px-4 py-1.5 text-xs sm:text-sm font-bold text-white shadow-sm transition-transform hover:scale-105"
             >
-              Withdrawal Gateway
+              Withdraw Portal
             </a>
           </div>
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="flex-1 py-10 sm:py-14">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumbs */}
           <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-[#717A8A]">
             <Link href="/" className="hover:text-[#FF5A3D] transition-colors">
-              Home
+              DMPlay Website
             </Link>
             <ChevronRight className="h-3 w-3" />
             <span className="font-semibold text-[#1E2637]">DM Play Withdrawal</span>
           </nav>
 
-          {/* H1 Heading */}
           <div className="border-b border-[#F0E5E0] pb-6">
             <div className="inline-flex items-center gap-1.5 rounded-full border border-[#EAF8F0] bg-[#EBF8F1] px-3 py-1 text-xs font-bold text-[#18B660] mb-3">
               <Clock className="h-3.5 w-3.5" />
-              Automated 3–5 Minute Payout Engine
+              Automated 3–5 Minute UPI &amp; IMPS Payouts
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#1E2637]">
-              DM Play Withdrawal: Fast UPI Payouts &amp; Proof Settlement Guide
+              DM Play Withdrawal: Fast 3-Minute UPI Payout Proof &amp; Problem Fix Guide
             </h1>
           </div>
 
-          {/* Quick Answer Box */}
           <div className="mt-8 rounded-3xl border-2 border-[#18B660]/30 bg-gradient-to-br from-[#F4FBF7] via-white to-[#EBF8F1] p-6 sm:p-8 shadow-sm">
             <h2 className="text-lg sm:text-xl font-bold text-[#1E2637] flex items-center gap-2 mb-3">
               <Wallet className="h-5 w-5 text-[#18B660]" />
-              Quick Answer: Withdraw in 3 Simple Steps
+              Quick Answer: Withdraw Winnings in 3 Simple Steps
             </h2>
             <ol className="list-decimal pl-5 space-y-1.5 text-sm sm:text-base text-[#4A5568] font-medium">
-              <li>Open your dashboard via <Link href="/dm-play-login" className="text-[#FF5A3D] underline">/dm-play-login</Link> and navigate to <strong>Wallet &gt; Withdraw</strong>.</li>
-              <li>Select your saved Indian Bank Card or personal UPI ID (starting from minimum ₹110).</li>
-              <li>Enter your withdrawal amount, confirm your 6-digit security PIN, and receive funds in 3 to 5 minutes.</li>
+              <li>
+                Sign in via our{" "}
+                <Link href="/dm-play-login" className="text-[#FF5A3D] font-semibold underline">
+                  DM Play Login portal
+                </Link>{" "}
+                and open <strong>Wallet &gt; Withdraw</strong>.
+              </li>
+              <li>Choose your bound Indian Bank Card or personal UPI ID (minimum ₹110, 0% fee).</li>
+              <li>Enter your payout amount and security PIN — funds arrive in 3 to 5 minutes.</li>
             </ol>
             <div className="mt-5">
               <a
@@ -223,54 +245,47 @@ export default function DmPlayWithdrawalPage() {
                 rel="noopener noreferrer nofollow sponsored"
                 className="inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-[#18B660] to-[#129A4E] px-8 py-3.5 text-base font-extrabold text-white shadow-md transition-all hover:scale-[1.02] hover:shadow-lg"
               >
-                ACCESS WITHDRAWAL PORTAL &rarr;
+                OPEN WITHDRAWAL GATEWAY &rarr;
               </a>
             </div>
           </div>
 
-          {/* Intro Text */}
           <div className="mt-8 text-base text-[#5A6578] leading-relaxed">
             <p>
-              When evaluating gaming platforms, payout speed is the decisive factor. Players searching for <strong className="text-[#1E2637]">dm play withdrawal</strong>, <strong className="text-[#1E2637]">dmplay withdrawal</strong>, and reliable <strong className="text-[#1E2637]">dm play withdrawal proof</strong> want confirmation that real earnings reach their bank account without unnecessary hold-ups. This technical guide outlines the exact 3-minute cashout process, verified transaction evidence, and solutions for any <strong className="text-[#1E2637]">dm play withdrawal problem</strong>. New users can create an account on <Link href="/dm-play-register" className="text-[#FF5A3D] underline font-semibold">/dm-play-register</Link> first.
+              Payout speed defines platform trust. Players searching for <strong className="text-[#1E2637]">dm play withdrawal</strong>, <strong className="text-[#1E2637]">dm play withdrawal proof</strong>, or how to fix a <strong className="text-[#1E2637]">dm play withdrawal problem</strong> will find the exact 3-step bank/UPI cashout process, verified ₹5,000 order settlement proof, and instant troubleshooting below. New users can sign up first on our{" "}
+              <Link href="/dm-play-register" className="text-[#FF5A3D] underline font-semibold">
+                DM Play Registration page
+              </Link>
+              .
             </p>
           </div>
 
-          {/* Sections Stack */}
-          <div className="mt-12 space-y-12">
-            {/* Step-by-Step Guide */}
+          <div className="mt-12 space-y-10">
             <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
               <h2 className="text-2xl font-bold text-[#1E2637] mb-4">
-                How to withdraw funds on DM Play in 3 steps
+                How to withdraw funds on DMPlay in 3 steps
               </h2>
-              <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-6">
-                DM Play utilizes automated IMPS banking and dynamic UPI settlement. Follow this verified 3-step execution:
-              </p>
-
               <div className="space-y-4 text-sm sm:text-base text-[#4A5568]">
                 <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FFF9F7] border border-[#F2E8E4]">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#18B660] text-xs font-bold text-white">1</span>
-                  <p><strong className="text-[#1E2637]">Bind Payout Channel:</strong> In your profile center, link your Indian Bank Account (Account Number + IFSC) or your active UPI VPA (PhonePe, Google Pay, Paytm). Ensure the name matches your registered identity.</p>
+                  <p><strong className="text-[#1E2637]">Bind Bank Account or UPI:</strong> Add your Indian Bank Account Number + 11-character IFSC code or personal UPI ID (PhonePe, Google Pay, Paytm) matching your real name.</p>
                 </div>
                 <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FFF9F7] border border-[#F2E8E4]">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#18B660] text-xs font-bold text-white">2</span>
-                  <p><strong className="text-[#1E2637]">Specify Amount:</strong> Choose from preset amounts (₹110, ₹500, ₹1,000, ₹5,000, ₹20,000) or enter a custom sum. Verify that your withdrawal turnover requirement is 100% fulfilled.</p>
+                  <p><strong className="text-[#1E2637]">Enter Payout Sum:</strong> Pick ₹110, ₹500, ₹1,000, ₹5,000, or up to ₹50,000 and ensure standard 1x turnover is complete.</p>
                 </div>
                 <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FFF9F7] border border-[#F2E8E4]">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#18B660] text-xs font-bold text-white">3</span>
-                  <p><strong className="text-[#1E2637]">Confirm with Transaction PIN:</strong> Enter your confidential security code. The system triggers the automated banking gateway, and funds reflect in your account within 3 to 5 minutes.</p>
+                  <p><strong className="text-[#1E2637]">Confirm Security PIN:</strong> Submit your withdrawal password (separate from your DM Play login password) for 3–5 minute IMPS release.</p>
                 </div>
               </div>
             </section>
 
-            {/* Verified Payout Proof Section */}
+            {/* Proof */}
             <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
               <h2 className="text-2xl font-bold text-[#1E2637] mb-4">
                 Verified ₹5,000 withdrawal proof &amp; order settlement
               </h2>
-              <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-6">
-                Transparency builds player trust. Below is an authentic transaction settlement proof from our verified player audit desk:
-              </p>
-
               <div className="rounded-2xl border border-[#F0E5E0] bg-[#FFFDFC] p-6 flex flex-col sm:flex-row items-center justify-center gap-6">
                 <div className="hero-phone relative shadow-md max-w-[200px]">
                   <Image
@@ -288,72 +303,19 @@ export default function DmPlayWithdrawalPage() {
                     Completed Payout Settlement
                   </div>
                   <p><strong className="text-[#1E2637]">Unique Order ID:</strong> <code className="font-mono text-xs bg-white px-2 py-1 rounded border border-[#F0E5E0]">WD20261113121622981104934c</code></p>
-                  <p><strong className="text-[#1E2637]">Withdrawal Sum:</strong> ₹5,000.00 INR</p>
-                  <p><strong className="text-[#1E2637]">Platform Handling Fee:</strong> ₹0.00 (Zero percent)</p>
-                  <p><strong className="text-[#1E2637]">Settlement Channel:</strong> Instant Bank Card IMPS Transfer</p>
-                  <p><strong className="text-[#1E2637]">Average Turnaround:</strong> 3 Minutes 42 Seconds</p>
+                  <p><strong className="text-[#1E2637]">Settled Amount:</strong> ₹5,000.00 INR</p>
+                  <p><strong className="text-[#1E2637]">Platform Fee:</strong> ₹0.00 (0% deduction)</p>
+                  <p><strong className="text-[#1E2637]">Channel:</strong> Automated Bank Card IMPS</p>
+                  <p><strong className="text-[#1E2637]">Settlement Time:</strong> 3 Minutes 42 Seconds</p>
                 </div>
               </div>
             </section>
 
-            {/* Withdrawal Specifications Comparison Table */}
+            {/* 6 Withdrawal Problem Fixes */}
             <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
               <h2 className="text-2xl font-bold text-[#1E2637] mb-4">
-                DM Play withdrawal specifications vs outdated gaming apps
+                6 withdrawal problems and exact fixes
               </h2>
-              <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-6">
-                Compare DM Play&apos;s payout infrastructure against typical unverified prediction sites:
-              </p>
-
-              <div className="overflow-x-auto rounded-2xl border border-[#F0E5E0]">
-                <table className="w-full text-left text-xs sm:text-sm border-collapse">
-                  <thead>
-                    <tr className="bg-[#FFF4F0] border-b border-[#F0E5E0] font-bold text-[#1E2637]">
-                      <th className="p-3.5">Withdrawal Feature</th>
-                      <th className="p-3.5">DM Play Automated Engine</th>
-                      <th className="p-3.5">Unregulated Clone Apps</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#F2E8E4] text-[#5A6578]">
-                    <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#1E2637]">Processing Speed</td>
-                      <td className="p-3.5 text-[#18B660] font-semibold">3 to 5 Minutes (Automated 24/7)</td>
-                      <td className="p-3.5 text-[#FB5B5B]">24 to 72 Hours (Manual queues)</td>
-                    </tr>
-                    <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#1E2637]">Minimum Withdrawal</td>
-                      <td className="p-3.5 text-[#18B660] font-semibold">₹110 (Low beginner threshold)</td>
-                      <td className="p-3.5 text-[#FB5B5B]">₹500 to ₹1,000 minimum lock</td>
-                    </tr>
-                    <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#1E2637]">Platform Handling Fee</td>
-                      <td className="p-3.5 text-[#18B660] font-semibold">0% Platform Deductions</td>
-                      <td className="p-3.5 text-[#FB5B5B]">5% to 15% hidden processing fees</td>
-                    </tr>
-                    <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#1E2637]">Supported Gateways</td>
-                      <td className="p-3.5 text-[#18B660] font-semibold">All Indian Banks, PhonePe, Paytm, GPay</td>
-                      <td className="p-3.5 text-[#FB5B5B]">Limited third-party merchant accounts</td>
-                    </tr>
-                    <tr className="hover:bg-[#FFF9F7]">
-                      <td className="p-3.5 font-bold text-[#1E2637]">Daily Payout Cycles</td>
-                      <td className="p-3.5 text-[#18B660] font-semibold">365 Days / 24 Hours continuous</td>
-                      <td className="p-3.5 text-[#FB5B5B]">Banking hours only (No weekend payouts)</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </section>
-
-            {/* 6 Common Withdrawal Problems and Fixes */}
-            <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
-              <h2 className="text-2xl font-bold text-[#1E2637] mb-4">
-                6 withdrawal problems and their exact fixes
-              </h2>
-              <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-6">
-                If your payout request faces unexpected delays, apply these verified technical resolutions:
-              </p>
-
               <div className="overflow-x-auto rounded-2xl border border-[#F0E5E0]">
                 <table className="w-full text-left text-xs sm:text-sm border-collapse">
                   <thead>
@@ -361,73 +323,56 @@ export default function DmPlayWithdrawalPage() {
                       <th className="p-3.5">#</th>
                       <th className="p-3.5">Withdrawal Problem</th>
                       <th className="p-3.5">Root Cause</th>
-                      <th className="p-3.5">Immediate Action / Exact Fix</th>
+                      <th className="p-3.5">Exact Action Fix</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#F2E8E4] text-[#5A6578]">
                     <tr className="hover:bg-[#FFF9F7]">
                       <td className="p-3.5 font-bold">1</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;Status Pending over 15 Mins&quot;</td>
-                      <td className="p-3.5">Bank IMPS server maintenance (typical 11 PM to 2 AM)</td>
-                      <td className="p-3.5">System auto-retries every 5 mins. If unresolved after 30 mins, contact Telegram support.</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">Pending Over 15 Minutes</td>
+                      <td className="p-3.5">Bank IMPS night maintenance</td>
+                      <td className="p-3.5">Wait up to 30 mins for auto-retry, or share Order ID on the <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer nofollow" className="text-[#54B0FD] font-semibold underline">Telegram Support Desk</a>.</td>
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
                       <td className="p-3.5 font-bold">2</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;Insufficient Turnover / Bet Amount&quot;</td>
-                      <td className="p-3.5">Recharge amount not fully wagered in games</td>
-                      <td className="p-3.5">Check your turnover status. Play standard rounds on <Link href="/wingo-prediction-trick" className="text-[#FF5A3D] underline">/wingo-prediction-trick</Link> to satisfy requirement.</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">Insufficient Turnover</td>
+                      <td className="p-3.5">1x deposit wager incomplete</td>
+                      <td className="p-3.5">Finish remaining turnover safely using our <Link href="/wingo-prediction-trick" className="text-[#FF5A3D] font-semibold underline">WinGo 30s Logic Guide</Link>.</td>
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
                       <td className="p-3.5 font-bold">3</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;Bank IFSC / Account Number Mismatch&quot;</td>
-                      <td className="p-3.5">Typo during bank card linking in profile</td>
-                      <td className="p-3.5">Delete old bank card entry and re-bind with verified passbook IFSC details.</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">IFSC / Name Mismatch</td>
+                      <td className="p-3.5">Typo in bank card details</td>
+                      <td className="p-3.5">Re-bind exact 11-character IFSC and passbook holder name.</td>
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
                       <td className="p-3.5 font-bold">4</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;Exceeded Daily Withdrawal Count&quot;</td>
-                      <td className="p-3.5">Submitted more than the tier limit for the day</td>
-                      <td className="p-3.5">Wait until 00:00 midnight IST for counter reset, or upgrade VIP tier through gameplay.</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">Daily Limit Reached</td>
+                      <td className="p-3.5">Daily tier count exhausted</td>
+                      <td className="p-3.5">Counter resets at 00:00 IST midnight automatically.</td>
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
                       <td className="p-3.5 font-bold">5</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;Payment Gateway System Error&quot;</td>
-                      <td className="p-3.5">Temporary API disconnect with clearing partner</td>
-                      <td className="p-3.5">Amount auto-returns to your DM Play wallet within 15 minutes. Re-submit via UPI.</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">Gateway Refund to Wallet</td>
+                      <td className="p-3.5">Temporary clearing timeout</td>
+                      <td className="p-3.5">Funds auto-return to DMPlay wallet in 15 mins; resubmit via UPI.</td>
                     </tr>
                     <tr className="hover:bg-[#FFF9F7]">
                       <td className="p-3.5 font-bold">6</td>
-                      <td className="p-3.5 font-bold text-[#1E2637]">&quot;Account Under Anti-Fraud Review&quot;</td>
-                      <td className="p-3.5">Sudden IP change or rapid withdrawal after login</td>
-                      <td className="p-3.5">Review our <Link href="/dm-play-login" className="text-[#FF5A3D] underline">/dm-play-login</Link> unblock checklist and contact Telegram admin.</td>
+                      <td className="p-3.5 font-bold text-[#1E2637]">Security Risk Hold</td>
+                      <td className="p-3.5">VPN or multi-IP login</td>
+                      <td className="p-3.5">Turn off VPN and follow our <Link href="/dm-play-login" className="text-[#FF5A3D] font-semibold underline">DM Play Login Security Guide</Link>.</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
             </section>
 
-            {/* Payout Security Best Practices */}
-            <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
-              <h2 className="text-2xl font-bold text-[#1E2637] mb-4">
-                5 payout security rules for Indian players
-              </h2>
-              <p className="text-sm sm:text-base text-[#5A6578] leading-relaxed mb-4">
-                Keep your payout pipeline protected with these practical safety standards:
-              </p>
-              <ul className="list-disc pl-5 space-y-2.5 text-sm sm:text-base text-[#4A5568]">
-                <li><strong className="text-[#1E2637]">Match Beneficiary Identity:</strong> Always withdraw to a bank account or UPI handle that carries your own name to pass automated bank risk checks.</li>
-                <li><strong className="text-[#1E2637]">Set an Independent Transaction PIN:</strong> Never use your main login password as your payment withdrawal PIN.</li>
-                <li><strong className="text-[#1E2637]">Beware of &quot;Agent Withdrawal&quot; Scams:</strong> DM Play settlements are 100% automated. Never pay anyone on WhatsApp or Telegram claiming to &quot;release stuck funds&quot;.</li>
-                <li><strong className="text-[#1E2637]">Verify With Invitation Perks:</strong> Registered under <Link href="/dm-play-invitation-code" className="text-[#FF5A3D] underline">/dm-play-invitation-code</Link> to ensure your account qualifies for priority server queue.</li>
-                <li><strong className="text-[#1E2637]">Keep Transaction Records:</strong> Save order IDs for high-value withdrawals for quick reference during periodic banking audits.</li>
-              </ul>
-            </section>
-
-            {/* FAQ Section */}
+            {/* FAQ */}
             <section className="rounded-3xl border border-[#F0E5E0] bg-white p-6 sm:p-8 shadow-sm">
               <h2 className="text-2xl font-bold text-[#1E2637] mb-6 flex items-center gap-2">
                 <HelpCircle className="h-6 w-6 text-[#FF5A3D]" />
-                FAQ
+                DM Play Withdrawal &amp; Customer Care FAQs
               </h2>
               <div className="space-y-4">
                 {faqs.map((f, i) => (
@@ -439,6 +384,9 @@ export default function DmPlayWithdrawalPage() {
               </div>
             </section>
 
+            {/* Related Guides Hub */}
+            <RelatedGuides currentPath="/dm-play-withdrawal" />
+
             {/* Disclaimer */}
             <section className="rounded-3xl border-2 border-[#FB5B5B]/30 bg-[#FFF5F3] p-6 sm:p-8 shadow-sm">
               <h2 className="text-xl sm:text-2xl font-bold text-[#1E2637] mb-3 flex items-center gap-2">
@@ -446,14 +394,13 @@ export default function DmPlayWithdrawalPage() {
                 Disclaimer
               </h2>
               <p className="text-xs sm:text-sm text-[#4A5568] leading-relaxed">
-                <strong className="text-[#1E2637]">18+ Player Advisory &amp; Statutory Notice:</strong> This portal is strictly intended for individuals aged 18 years and older residing in jurisdictions where online digital gaming is permitted by regional laws. Colour trading and online prediction games involve financial probability and risk of monetary loss. Only participate with discretionary entertainment funds that do not impact living expenses. The webmasters and technical operators of this site act solely as independent search optimization contractors and do not operate gaming platforms, accept wagers, or intermediate transactions. Users assume sole responsibility for compliance with all local laws.
+                <strong className="text-[#1E2637]">18+ Player Advisory &amp; Statutory Notice:</strong> Strictly for adults aged 18+ in permitted jurisdictions. Online prediction games involve financial risk. Play responsibly with discretionary funds only. This informational site is maintained by an independent technical SEO contractor and does not process player funds.
               </p>
             </section>
           </div>
         </div>
       </main>
 
-      {/* Main Screen Unified 2-Column Footer */}
       <Footer />
     </div>
   );
